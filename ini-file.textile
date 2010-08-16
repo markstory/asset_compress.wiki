@@ -21,6 +21,7 @@ cacheFilePath = WEBROOT/cache_js/
 cacheFiles = true
 filters[] = JsMin
 
+p. 
 
 ### Css
 
@@ -38,3 +39,5 @@ searchPaths[] = WEBROOT/css/
 stripComments = true
 cacheFilePath = WEBROOT/cache_css/
 cacheFiles = true
+
+p. 
