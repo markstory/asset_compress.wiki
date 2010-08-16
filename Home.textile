@@ -50,6 +50,10 @@ Would include the first @my_library.js@ file found on any searchPath.
 
 *Note* The `provides` directive supported by sprockets is not implemented by Asset Compress.
 
+h4.  Filters
+
+Filters can be configured in your [[ini file]] and are a set of classes implementing an interface that are applied to processed assets in the order they are declared.  Filters are great for compressing output with a tool like JSMin.  More information on [[filters]]
+
 h2. Css files
 
 Asset Compress also helps compress CSS files. CSS files included with AssetCompress will be recursively parsed for @@import()@ statements.  The contents of the imported files will be inlined into the files.  This saves HTTP requests for additional CSS files.
