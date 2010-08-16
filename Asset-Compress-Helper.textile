@@ -1,3 +1,4 @@
+The AssetCompress Helper is normally the main way of integrating AssetCompress with your application. It provides methods for queue files and creating script/css tags that work with the rest of the plugin.
 
 pre.. 
 public $helpers = array(
@@ -19,6 +20,15 @@ pre..
 	echo $scripts_for_layout;
 
 p. This will create a @default.css@ and @default.js@ containing the concatenation and processed versions of the files linked in.
+
+h3. Including some assets at the top and others at the bottom of the document.
+
+There are times where you want to include some assets as the top of the document, and others at the bottom of the document.  You can use @includeCss()@ and @includeJs()@ instead of @includeAssets()@ to get more control over which files are included.  Both @includeCss()@ and @includeJs()@ take any number of build files, and return tags for those specific build files.
+
+pre.. 
+echo $assetCompress->includeJs('jquery-combined', 'app-libs');
+
+p. This will only include the @jquery-combined@ and @app-libs@ build files.  All other build files will remain in the helper until you include them as well.  Once a build file has been included it is removed from the queues and will not be included twice.
 
 h3. Auto include view and controller Javascript files
 
