@@ -1,104 +1,18 @@
-Filters in Asset Compress allow you to apply compression, filtering or other arbitrary logic to processed files.  To use filters you should configure them in your [[ini file]] as well as create the necessary classes.  All filters in Asset Compress should implement the @AssetFilterInterface@.  This interface requires a @filter()@ method to declared.  The @filter()@ method should return the filtered output to be delivered.
+* in file app/libs/asset_compress/js_min.php
+* implement AssetFilterInterface
 
-h3. Examples
+<pre>
+<?php
 
-h4. JsMin
-
-p. Following is a simple filter to run javascript files through JSMin.  This filter would be placed in @app/libs/asset_compress/js_min.php@
-
-<pre><code><?php
 App::import('Model', 'AssetCompress.AssetFilterInterface');
 App::import('Vendor', 'JsMin', array('file' => 'JSMin/JSMin.php'));
-
+	
 class JsMinFilter implements AssetFilterInterface {
 	public function filter($input) {
 		$output = JsMin::minify($input);
 		return $output;
 	}
 }
-?></code></pre>
+</pre>
 
-h4. JsMin Variation
-
-p. Following is a variation on the above filter that supports the native PHP jsmin extension for faster performance (but falls back to the Vendor class if the extension is not installed):
-
-<pre><code><?php
-App::import('Model', 'AssetCompress.AssetFilterInterface');
-
-class JsMinFilter implements AssetFilterInterface {
-	public function filter($input) {
-		if (extension_loaded('jsmin.so')) {
-			$output = jsmin($input);
-		} else {
-			App::import('Vendor', 'jsmin');
-			
-			$output = JsMin::minify($input);
-		}
-		
-		return $output;
-	}
-}
-?></code></pre>
-
-h4. CssMin
-
-p. Following is a simple filter to run CSS files through CssMin. This filter would be placed in @app/libs/asset_compress/css_min.php@
-
-<pre><code><?php
-App::import('Model', 'AssetCompress.AssetFilterInterface');
-App::import('Vendor', 'cssmin');
-
-class CssMinFilter implements AssetFilterInterface {
-	public function filter($input) {
-		$cssmin = new CSSMin();
-		$cssmin->addInput($input);
-		$cssmin->setOriginalCSS();
-		$cssmin->compressCSS();
-		$output = $cssmin->compressedCSS();
-		return $output;
-	}
-}
-?></code></pre>
-
-h4. CssMinNative
-
-p. Following is a simple filter to minify CSS files without any external vendor requirements. This filter would be placed in @app/libs/asset_compress/css_min_native.php@
-
-<pre><code><?php
-App::import('Model', 'AssetCompress.AssetFilterInterface');
-
-class CssMinNativeFilter implements AssetFilterInterface {
-	public function filter($input) {
-		$output = preg_replace('!/\*[^*]*\*+([^/][^*]*\*+)*/!', '', $input);
-		$output = str_replace(array("\r\n", "\r", "\n", "\t", '/\s\s+/', '  ', '   '), '', $output);
-		$output = str_replace(array(' {', '{ '), '{', $output);
-		$output = str_replace(array(' }', '} '), '}', $output);
-		return $output;
-	}
-}
-?></code></pre>
-
-h4. CssTidy
-
-p. Following is a simple filter to run CSS files through CssTidy. This filter would be placed in @app/libs/asset_compress/css_tidy.php@
-
-<pre><code><?php
-
-App::import('Model', 'AssetCompress.AssetFilterInterface');
-App::import('Vendor', 'csstidy', array('file' => 'class.csstidy.php'));
-
-class CssTidyFilter implements AssetFilterInterface {
-	// set the css compression level
-	// options: default, low_compression, high_compression, highest_compression
-	// 'default' means no compression
-	public $cssCompression = 'high_compression';
-	
-	public function filter($input) {
-		$tidy = new csstidy();
-        $tidy->load_template($this->cssCompression);
-		$tidy->parse($input);
-        $output = $tidy->print->plain();
-		return $output;
-	}
-}
-?></code></pre>
+p. More stuff here.
