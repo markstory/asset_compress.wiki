@@ -88,6 +88,10 @@ h3. Auto include view and controller Javascript files
 
 The AssetCompressHelper can also automatically include view and controller specific javascript files.  You can disable this behaviour by setting @$assetCompress->autoInclude = false;@ from your views.  When enabled it will attempt to include a underscored version of the controller and action name from @WEBROOT/js/views/@ with the build target of @$controller_$action.js@.  You will also need to have @WEBROOT/js@ in your ini file's @searchPaths@ for this feature to work.  View file specific Javascript should be place in a directory that is named after the underscored inflection of the controller name.  If your controller is called @NinjaTurtlesController@ you files should be in @ninja_turtles/@.
 
+h3. Timestampping assets made with AssetCompress
+
+You can create timestampped asset paths for assets made with AssetCompress with @Configure::write('Asset.timestamp', 'force');@ in your core.php.  If you have file caching enabled this will automatically append a timestamp of the last creation time to your linked files.  This is useful for forcing browsers to update their caches when you rebuild the files.
+
 
 h2. Javascript library
 
