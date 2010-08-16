@@ -1,6 +1,6 @@
 h1. Ini File Configuration
 
-Asset Compress like my other plugins is configured with an ini file. The config file should be put in @asset_compress/config/config.ini@.  The sections in the ini file are detailed below
+Asset Compress like my other plugins is configured with an ini file. The config file should be put in @app/config/asset_compress.ini@. If that file does not exist the default config file included in the plugin will be used.  The sections in the ini file are detailed below
 
 h2. Javascript
 
