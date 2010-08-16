@@ -60,6 +60,24 @@ class CssMinFilter implements AssetFilterInterface {
 }
 ?></code></pre>
 
+h4. CssMinNative
+
+p. Following is a simple filter to minify CSS files without any external vendor requirements. This filter would be placed in @app/libs/asset_compress/css_min_native.php@
+
+<pre><code><?php
+App::import('Model', 'AssetCompress.AssetFilterInterface');
+
+class CssMinNativeFilter implements AssetFilterInterface {
+	public function filter($input) {
+		$output = preg_replace('!/\*[^*]*\*+([^/][^*]*\*+)*/!', '', $input);
+		$output = str_replace(array("\r\n", "\r", "\n", "\t", '/\s\s+/', '  ', '   '), '', $output);
+		$output = str_replace(array(' {', '{ '), '{', $output);
+		$output = str_replace(array(' }', '} '), '}', $output);
+		return $output;
+	}
+}
+?></code></pre>
+
 h4. CssTidy
 
 p. Following is a simple filter to run CSS files through CssTidy. This filter would be placed in @app/libs/asset_compress/css_tidy.php@
