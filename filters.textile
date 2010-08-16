@@ -1,5 +1,4 @@
-* in file app/libs/asset_compress/js_min.php
-* implement AssetFilterInterface
+Filters in Asset Compress allow you to apply compression, filtering or other arbitrary logic to processed files.  To use filters you should configure them in your [[ini file]] as well as create the necessary classes.  All filters in Asset Compress should implement the @AssetFilterInterface@.  This interface requires a @filter()@ method to declared.  The @filter()@ method should return the filtered output to be delivered.
 
 <pre><code><?php
 
@@ -12,6 +11,7 @@ class JsMinFilter implements AssetFilterInterface {
 		return $output;
 	}
 }
+?>
 </code></pre>
 
-p. More stuff here.
+p. The above is a simple filter to run javascript files through JSMin.  This filter would be placed in @app/libs/asset_compress/js_min.php@
