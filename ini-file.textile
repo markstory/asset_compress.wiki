@@ -11,6 +11,7 @@ Defines the settings for Javascript compression.
 - @cacheFilePath@ The path where cached files should be saved. You can use APP and WEBROOT constants in the paths to keep your config file relative.
 - @cacheFiles@ boolean, set to true to enable caching.
 - @filters@ An array of filters configured see [[filters]] for more information.
+- @timestamp@ set to true to enable timestamps on built files.
 
 pre.. 
 [Javascript]
@@ -30,6 +31,7 @@ Defines the settings for CSS compression.
 - @cacheFilePath@ The path where cached files should be saved. You can use APP and WEBROOT constants in the paths to keep your config file relative.
 - @cacheFiles@ boolean, set to true to enable caching.
 - @filters@ An array of filters configured see [[filters]] for more information.
+- @timestamp@ set to true to enable timestamps on built files.
 
 pre.. 
 [Css]
