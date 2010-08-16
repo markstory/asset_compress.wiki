@@ -1,1 +1,30 @@
-Welcome to the asset_compress wiki!
+Asset Compress is a plugin for CakePHP that can help you reduce the number of Http requests your application makes, as well as provide some nice sugar for Javascript and CSS files.  Its partly intended as a way to get a 'build' stage without actually making the effort to write build scripts.  By using directives you can resolve dependencies in Javascript and inline @@import@ statements in CSS files.
+
+
+h2. Installation
+
+...
+
+h2. Configuration
+
+h3. Caching processed files
+
+
+
+h2. Javascript files
+
+h3. Javascript directives
+
+
+
+h2. Css files
+
+h3. Css directives
+
+
+
+h2. Integrating with your application
+
+
+
+h2. Javascript library
