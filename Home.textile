@@ -19,9 +19,16 @@ p. Is a sample of routes that could be used with Asset Compress. If the dynamic 
 
 h3. Caching processed files
 
+If enabled Asset Compress will cache processed files into a path. Normally I make this a path in webroot, and match the plugin's routes to the same path.  This allows for lazy building of compressed asset files.  Cached files are static assets and contain no PHP.  They also never expire, as they are flat files.  They are however flagged with a small comment to indicate that they are build files and at what time they were built.  The included [[Shell]] can be used to clear build files from cache paths.
 
 
 h2. Javascript files
+
+Javascript makes the world go around.  But too many files makes for slow, sad and sluggish pages.  Asset Compress provides a few features for making Javascript faster and more compact.
+
+ - *stripComments* stripComments can be enabled in your ini file.  This will strip all comments out of your javascript file reducing their size and hiding your possibly embarrassing remarks.
+ - *filters* filters can be configured to maximize compression by passing files into a minifier like "JSMin":http://github.com/rgrove/jsmin-php/.
+ - directives help you manage dependencies and allow you to create organized source code without worrying about having the client download a bazillion files.
 
 h3. Javascript directives
 
