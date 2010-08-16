@@ -1,8 +1,8 @@
-# Ini File Configuration
+h1. Ini File Configuration
 
 Asset Compress like my other plugins is configured with an ini file. The config file should be put in @asset_compress/config/config.ini@.  The sections in the ini file are detailed below
 
-### Javascript
+h2. Javascript
 
 Defines the settings for Javascript compression.
 
@@ -21,9 +21,7 @@ cacheFilePath = WEBROOT/cache_js/
 cacheFiles = true
 filters[] = JsMin
 
-p. 
-
-### Css
+h2. Css
 
 Defines the settings for CSS compression.
 
@@ -39,5 +37,3 @@ searchPaths[] = WEBROOT/css/
 stripComments = true
 cacheFilePath = WEBROOT/cache_css/
 cacheFiles = true
-
-p. 
