@@ -1,19 +1,17 @@
 * in file app/libs/asset_compress/js_min.php
 * implement AssetFilterInterface
 
-pre.. 
-<?php
-
-App::import('Model', 'AssetCompress.AssetFilterInterface');
-App::import('Vendor', 'JsMin', array('file' => 'JSMin/JSMin.php'));
-
-class JsMinFilter implements AssetFilterInterface {
-
-	public function filter($input) {
-		$output = JsMin::minify($input);
-		return $output;
+	<?php
+	
+	App::import('Model', 'AssetCompress.AssetFilterInterface');
+	App::import('Vendor', 'JsMin', array('file' => 'JSMin/JSMin.php'));
+	
+	class JsMinFilter implements AssetFilterInterface {
+		public function filter($input) {
+			$output = JsMin::minify($input);
+			return $output;
+		}
 	}
 
-}
 
 p. More stuff here.
