@@ -1,0 +1,1 @@
+Asset Compress includes a Shell that can be used to clear the build files.  Each build file processed by Asset Compress is flagged with a comment in the first line.  The Shell uses these comments to find which files to remove.  You can run the shell by running @cake asset_compress clear@
