@@ -13,8 +13,8 @@ pre..
 
 	$assetCompress->script('mootools_packed');
 	$assetCompress->script('mootools_more_packed');
-	$assetCompress->script('mark-story');
-	$assetCompress->script('hashgrid');
+	$assetCompress->script('application');
+	$assetCompress->script('other_file');
 
 	echo $assetCompress->includeAssets();
 	echo $scripts_for_layout;
