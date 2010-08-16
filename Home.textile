@@ -15,7 +15,7 @@ pre..
 Router::connect('/cache_css/*', array('plugin' => 'asset_compress', 'controller' => 'css_files', 'action' => 'get'));
 Router::connect('/cache_js/*', array('plugin' => 'asset_compress', 'controller' => 'js_files', 'action' => 'get'));
 
-Is a sample of routes that could be used with Asset Compress. If the dynamic routes used for the plugin do not match the final build path targets, the cached files will never be used as the paths will not match.  If you plan on using the build out/caching features it is important for the paths to match.
+p. Is a sample of routes that could be used with Asset Compress. If the dynamic routes used for the plugin do not match the final build path targets, the cached files will never be used as the paths will not match.  If you plan on using the build out/caching features it is important for the paths to match.
 
 h3. Caching processed files
 
