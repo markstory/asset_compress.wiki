@@ -1,5 +1,8 @@
-* in file app/libs/asset_compress/js_min.php
-* implement AssetFilterInterface
+AssetCompress comes with two built-in filters,  @JsMin@ and @CssMin@.  These are filters for the "JsMin":http://github.com/rgrove/jsmin-php and "CssMin":http://code.google.com/p/cssmin libraries respectively.  You can use these filters by adding them to your [[ini file]].
+
+h3. Creating your own filters
+
+Creating your own filters is pretty easy and just needs you to create a filter class that implements the @AssetFilterInterface@.  This interface only requires one method - @filter()@.  You put the files for filters in @app/libs/asset_compress/filter_name.php@.
 
 <pre>
 <?php
@@ -14,5 +17,3 @@ class JsMinFilter implements AssetFilterInterface {
 	}
 }
 </pre>
-
-p. More stuff here.
