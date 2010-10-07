@@ -20,6 +20,20 @@ echo $scripts_for_layout;
 
 p. This will create a @default.css@ and @default.js@ containing the concatenation and processed versions of the files linked in.
 
+h3. Building multiple files
+
+When caching is enabled, static assets that no longer go through PHP are used.  If you need to have different sets of assets for different pages, you'll need to create multiple build files.  Multiple build files allows you to save different combinations of files to the cache directory,  allowing you to get the maximum speed out of AssetCompress.  To create multiple build files you just need to specify the target when including the asset.
+
+<pre>
+$assetCompress->script('jquery', 'libs');
+$assetCompress->script('other_script', 'libs');
+
+$assetCompress->script('awesomeness', 'awesome');
+$assetCompress->script('another_one', 'awesome');
+</pre>
+
+The above would create two build files when caching is enabled, allowing you to reuse those build files across multiple pages.
+
 h3. Auto include view and controller Javascript files
 
 The AssetCompressHelper can also automatically include view and controller specific javascript files.  You can disable this behaviour by setting @$assetCompress->autoInclude = false;@ from your views.  When enabled it will attempt to include a underscored version of the controller and action name from @WEBROOT/js/views/@ with the build target of @$controller_$action.js@.  You will also need to have @WEBROOT/js@ in your ini file's @searchPaths@ for this feature to work.  View file specific Javascript should be place in a directory that is named after the underscored inflection of the controller name.  If your controller is called @NinjaTurtlesController@ you files should be in @ninja_turtles/@.
