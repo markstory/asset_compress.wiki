@@ -2,6 +2,12 @@ h1. Ini File Configuration
 
 Asset Compress like my other plugins is configured with an ini file. The config file should be put in @app/config/asset_compress.ini@. If that file does not exist the default config file included in the plugin will be used.  The sections in the ini file are detailed below
 
+h2. General
+
+Defines general plugin behaviour.
+
+* @baseUrl@ Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. @http://cdn.example.com@.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
+
 h2. Javascript
 
 Defines the settings for Javascript compression.
