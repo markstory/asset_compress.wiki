@@ -22,7 +22,7 @@ pre. //= require <MyLibrary>
 
 Would include the first @my_library.js@ file found on any searchPath.
 
-*Note* The `provides` directive supported by sprockets is not implemented by Asset Compress.
+*Note* The @provides@ directive supported by sprockets is not implemented by Asset Compress.
 
 h4.  Filters
 
