@@ -11,6 +11,7 @@ h3. Important reading
 * [[ini file]] how to create an ini file, and what options are available.
 * [[Javascript files]] Preprocessing steps available for Javascript.
 * [[CSS files]] Preprocessing steps available for CSS.
+* [[Shell]] The asset compress shell, used for clearing build files.
 
 
 h2. Integrating with your application
