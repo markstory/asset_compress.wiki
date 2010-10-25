@@ -7,7 +7,8 @@ Download the plugin and place on one of your plugin paths.  Depending on whether
 
 h3. Important reading
 
-* [[Configuration]] Configuring Asset Compress
+* [[Configuration]] Configuring Asset Compress.
+* [[ini file]] how to create an ini file, and what options are available.
 * [[Javascript files]] Preprocessing steps available for Javascript.
 * [[CSS files]] Preprocessing steps available for CSS.
 
