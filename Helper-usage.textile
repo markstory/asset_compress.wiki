@@ -27,7 +27,7 @@ Build files are combinations of specific resources in your application that you 
 
 You can specify which build file assets end up in, using the second parameter to @script()@ and @css()@.
 
- pre.. 
+pre.. 
 $this->AssetCompress->script('jquery', 'libs');
 $this->AssetCompress->script('app', 'libs');
 
