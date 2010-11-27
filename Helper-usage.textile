@@ -1,5 +1,3 @@
-h2. Integrating with your application
-
 To integrate AssetCompress with your CakePHP application, first download and install the plugin, and create an [[ini file]].  Once you have an ini file you can load the helper and start compressing some assets.
 
 pre.. 
@@ -10,18 +8,35 @@ public $helpers = array(
 p. After adding the helper to your $helpers array, you use it in your views to link assets together into target build files.  The two methods for doing this are @css()@ and @script()@.  Much like their @HtmlHelper@ counter parts, these methods allow you to link files into your pages.  However, they also allow you to specify the target build file.  All files added to a 'build' file will be compressed together into one file.  Each build file will be delivered as a separate asset.  Files in build files will be combined in the order you add them. I normally add files from the view into one build file, and files from the layout or application global files into another build file.  This minimizes the number of HTTP request made but still allows you to minimize each files size. In the head of my layout I do the following:
 
 pre.. 
-	$assetCompress->css('base');
-	$assetCompress->css('geshi');
+	$this->AssetCompress->css('base');
+	$this->AssetCompress->css('geshi');
 
-	$assetCompress->script('mootools_packed');
-	$assetCompress->script('mootools_more_packed');
-	$assetCompress->script('mark-story');
-	$assetCompress->script('hashgrid');
+	$this->AssetCompress->script('mootools_packed');
+	$this->AssetCompress->script('mootools_more_packed');
+	$this->AssetCompress->script('mark-story');
+	$this->AssetCompress->script('hashgrid');
 
-	echo $assetCompress->includeAssets();
+	echo $this->AssetCompress->includeAssets();
 	echo $scripts_for_layout;
 
-p. This will create a @default.css@ and @default.js@ containing the concatenation and processed versions of the files linked in.
+p. This will create a css file with hash of the included css files, and a javascript file named after the hash of the include javascript files.  These files willl contain the concatenation and processed versions of the files linked 
+
+h3. Creating build files
+
+Build files are combinations of specific resources in your application that you use in multiple places.  In order to strike a balance between the fewest number of HTTP requests, and maximizing cache usage you usually want to make several build files.  Having multiple build files allows you to layer your application features and maximize cache usage for commonly used components.
+
+You can specify which build file assets end up in, using the second parameter to @script()@ and @css()@.
+
+ pre.. 
+$this->AssetCompress->script('jquery', 'libs');
+$this->AssetCompress->script('app', 'libs');
+
+$this->AssetCompress->script('listpage', 'expenses');
+$this->AssetCompress->script('expenses', 'expenses');
+
+p. The above would create two build files, one called @libs@ and the second called @expenses@.  You could reuse the @libs@ build file across many pages.  This means the user would only need to download half the Javascript they would have had to if you had made a single file.  
+
+By default AssetCompress merges everything into a single build file called @:hash-default@.  This is a magic build file whose name will be the md5() of all the filenames included in it.  You can also create your own magic build files by prefixing the build target with @:hash-@.
 
 h3. Auto include view and controller Javascript files
 
