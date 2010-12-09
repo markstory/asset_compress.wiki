@@ -14,11 +14,11 @@ h4. //= require
 
 There are two flavours of @//= require@.  The first is *same directory* requiring, which loads other files from the same directory or higher directories from the current file.
 
-pre. //= require "OtherClass"
+pre. //= require "other_class"
 
 Will inline @./other_class.js@ where the require statement was.  @other_class.js@ will also be processed for any require directives as well. The second type of require is *all directory* requiring.  All directory requiring will include the first file with the matching name on *any* of the defined @searchPaths@.
 
-pre. //= require <MyLibrary>
+pre. //= require <my_library>
 
 Would include the first @my_library.js@ file found on any searchPath.
 
