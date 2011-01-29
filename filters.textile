@@ -1,19 +1,24 @@
-AssetCompress comes with two built-in filters,  @JsMin@ and @CssMin@.  These are filters for the "JsMin":http://github.com/rgrove/jsmin-php and "CssMin":http://code.google.com/p/cssmin libraries respectively.  You can use these filters by adding them to your [[ini file]].
+######
+Filter
+######
 
-h3. Creating your own filters
+AssetCompress comes with two built-in filters,  ``JsMin`` and ``CssMin``.  These are filters for the `JsMin <http://github.com/rgrove/jsmin-php>`_ and `CssMin <http://code.google.com/p/cssmin>`_ libraries respectively.  You can use these filters by adding them to your [[ini file]].
 
-Creating your own filters is pretty easy and just needs you to create a filter class that implements the @AssetFilterInterface@.  This interface only requires one method - @filter()@.  You put the files for filters in @app/libs/asset_compress/filter_name.php@.
+Creating your own filters
+=========================
 
-<pre>
-<?php
+Creating your own filters is pretty easy and just needs you to create a filter class that implements the ``AssetFilterInterface``.  This interface only requires one method - ``filter()``.  You put the files for filters in ``app/libs/asset_compress/filter_name.php``.
 
-App::import('Model', 'AssetCompress.AssetFilterInterface');
-App::import('Vendor', 'JsMin', array('file' => 'JSMin/JSMin.php'));
+::
+
+	<?php
+
+	App::import('Model', 'AssetCompress.AssetFilterInterface');
+	App::import('Vendor', 'JsMin', array('file' => 'JSMin/JSMin.php'));
 	
-class JsMinFilter implements AssetFilterInterface {
-	public function filter($input) {
-		$output = JsMin::minify($input);
-		return $output;
+	class JsMinFilter implements AssetFilterInterface {
+		public function filter($input) {
+			$output = JsMin::minify($input);
+			return $output;
+		}
 	}
-}
-</pre>
