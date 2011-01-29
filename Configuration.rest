@@ -1,0 +1,27 @@
+Configuration
+=============
+
+The primary ways of configuring Asset Compress are through routes and through the [[ini file]].  The ini file is used to configure where asset compress looks for files to compress, while routes help you map the plugin's controllers to match the cached paths if you are using caching. You can see [[ini file]] for more information on how to setup an ini file.
+
+Since the ``$assetHelper`` builds paths to assets using cake's routing features, you can route the controllers to the same paths as the cached paths the plugin uses.  This will keep the urls consistent between dynamically rebuilding the files on each request, the default when debug is on, and using built files.
+
+If in your ini file you had the following:
+
+::
+
+	[Css]
+	cacheFilePath = WEBROOT/cache_css/
+	cacheFiles = true
+	
+	[Javascript]
+	cacheFilePath = WEBROOT/cache_js/
+	cacheFiles = true
+
+You could use the routes below to make sure that AssetCompress used the generated build files once they had been created. If your routes for AssetCompress don't resolve to the same place the build files are located you won't get the advantages that build files offer.  Instead of getting fast serving static files, you'll be rebuilding the asset files on each request.
+
+::
+
+	Router::connect('/cache_css/*', array('plugin' => 'asset_compress', 'controller' => 'css_files', 'action' => 'get'));
+	Router::connect('/cache_js/*', array('plugin' => 'asset_compress', 'controller' => 'js_files', 'action' => 'get'));
+
+If you plan on using the build out/caching features it is important for the paths to match.
