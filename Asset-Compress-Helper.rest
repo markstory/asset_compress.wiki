@@ -5,6 +5,7 @@ AssetCompress Helper
 Include the helper in your controllers.
 
 ::
+
 	public $helpers = array(
 		'AssetCompress.AssetCompress'
 	);
