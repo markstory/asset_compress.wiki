@@ -8,7 +8,7 @@ Using the shell to build files is ideal when you want to integrate with a build 
 pre.. 
     // Will work
     $this->AssetCompress->css('file', 'target');
-     
+          
     // Will _not_ work
     $this->AssetCompress->css($file, 'target');
 
