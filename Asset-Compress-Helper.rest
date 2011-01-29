@@ -10,6 +10,7 @@ AssetCompress Helper
 After adding the helper to your $helpers array, you use it in your views to link assets together into target build files.  The two methods for doing this are ``css()`` and ``script()``.  Much like their ``HtmlHelper`` counter parts, these methods allow you to link files into your pages.  However, they also allow you to specify the target build file.  All files added to a 'build' file will be compressed together into one file.  Each build file will be delivered as a separate asset.  Files in build files will be combined in the order you add them. I normally add files from the view into one build file, and files from the layout or application global files into another build file.  This minimizes the number of HTTP request made but still allows you to minimize each files size. In the head of my layout I do the following:
 
 ::
+
 	$assetCompress->css('base');
 	$assetCompress->css('geshi');
 	
@@ -30,6 +31,7 @@ Building multiple files
 When caching is enabled, static assets that no longer go through PHP are used.  If you need to have different sets of assets for different pages, you'll need to create multiple build files.  Multiple build files allows you to save different combinations of files to the cache directory,  allowing you to get the maximum speed out of AssetCompress.  To create multiple build files you just need to specify the target when including the asset.
 
 ::
+
 	$assetCompress->script('jquery', 'libs');
 	$assetCompress->script('other_script', 'libs');
 	
