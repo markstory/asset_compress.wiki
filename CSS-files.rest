@@ -1,5 +1,6 @@
+#########
 CSS Files
-=========
+#########
 
 Asset Compress also helps compress CSS files. CSS files included with AssetCompress will be recursively parsed for ``@import()`` statements.  The contents of the imported files will be inlined into the files.  This saves HTTP requests for additional CSS files.
 
