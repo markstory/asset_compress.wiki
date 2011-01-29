@@ -1,11 +1,25 @@
-Asset Compress includes a Shell that can be used to create and clear build files.  Each build file processed by Asset Compress is flagged with a comment in the first line.  The Shell uses these comments to find which files to remove.  You can run the shell by running @cake asset_compress clear@.  Clearing files with the shell will also update the special @asset_compress_build_time@ file that keeps the timestamp to use on files.
+Asset Compress includes a Shell that can be used to create and clear build files. 
 
 
 h3. Building files
 
-...
+Using the shell to build files is ideal when you want to integrate with a build or deployment script.  The build task tokenizes and scans all your view files for asset helper calls.  It will keep track of which files go into each build file and generate all the build files at once.  One limitation is that files to be included into build files must use strings fo the filenames; variables will not be included.
+
+    // Will work
+    $this->AssetCompress->css('file', 'target');
+     
+    // Will _not_ work
+    $this->AssetCompress->css($file, 'target');
+
+All generated files will be put into the configured cache directories. You can run the build task with
+
+    cake asset_compress.asset_compress build
+ 
+
 
 h3. Clearing build files and resetting the timestamp
+
+Each build file processed by Asset Compress is flagged with a comment in the first line.  The Shell uses these comments to find which files to remove.  You can run the shell by running @cake asset_compress clear@.  Clearing files with the shell will also update the special @asset_compress_build_time@ file that keeps the timestamp to use on files.
 
 pre.  cake asset_compress.asset_compress clear
 
