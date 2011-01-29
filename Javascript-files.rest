@@ -3,9 +3,9 @@ Javascript
 
 Javascript makes the world go around.  But too many files makes for slow, sad and sluggish pages.  Asset Compress provides a few features for making Javascript faster and more compact.
 
- * **stripComments** stripComments can be enabled in your ini file.  This will strip all comments out of your javascript file reducing their size and hiding your possibly embarrassing remarks.
- * **filters** filters can be configured to maximize compression by passing files into a minifier like `JSMin <http://github.com/rgrove/jsmin-php/>`_
- * directives help you manage dependencies and allow you to create organized source code without worrying about having the client download a bazillion files.
+* **stripComments** stripComments can be enabled in your ini file.  This will strip all comments out of your javascript file reducing their size and hiding your possibly embarrassing remarks.
+* **filters** filters can be configured to maximize compression by passing files into a minifier like `JSMin <http://github.com/rgrove/jsmin-php/>`_
+* directives help you manage dependencies and allow you to create organized source code without worrying about having the client download a bazillion files.
 
 Javascript directives
 =====================
@@ -31,7 +31,7 @@ Will inline ``./other_class.js`` where the require statement was.  ``other_class
 
 Would include the first ``my_library.js`` file found on any searchPath.
 
-. note::
+.. note::
 
 	The ``provides`` directive supported by sprockets is not implemented by Asset Compress.
 
