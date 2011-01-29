@@ -1,6 +1,6 @@
-######
-Filter
-######
+#######
+Filters
+#######
 
 AssetCompress comes with two built-in filters,  ``JsMin`` and ``CssMin``.  These are filters for the `JsMin <http://github.com/rgrove/jsmin-php>`_ and `CssMin <http://code.google.com/p/cssmin>`_ libraries respectively.  You can use these filters by adding them to your [[ini file]].
 
