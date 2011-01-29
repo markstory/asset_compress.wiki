@@ -1,3 +1,7 @@
+####
+Home
+####
+
 Asset Compress is a plugin for CakePHP that can help you reduce the number of HTTP requests your application makes, as well as provide some nice sugar for Javascript and CSS files.  Its partly intended as a way to get a 'build' stage without actually making the effort to write build scripts.  By using directives you can resolve dependencies in Javascript and inline ``@import`` statements in CSS files.
 
 
@@ -18,7 +22,7 @@ Usage and helpful information
 
 
 Javascript library
-##################
+==================
 
 In addition to the server side helper class, AssetCompress comes with a compact Javascript library that includes tools to include additional javascript files at dynamically.  You can attach a callback to be fired when the concatenated file is loaded.  This pattern is ideal for lazy loading class objects and implementing those classes from inside a dom ready event.
 
