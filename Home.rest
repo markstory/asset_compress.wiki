@@ -1,0 +1,33 @@
+Asset Compress is a plugin for CakePHP that can help you reduce the number of HTTP requests your application makes, as well as provide some nice sugar for Javascript and CSS files.  Its partly intended as a way to get a 'build' stage without actually making the effort to write build scripts.  By using directives you can resolve dependencies in Javascript and inline ``@import`` statements in CSS files.
+
+
+Installation
+############
+
+Download the plugin and place on one of your plugin paths.  Depending on whether or not you use caching, you may need to create some additional directories in your webroot, and some extra routes.  See below for more details.
+
+Usage and helpful information
+-----------------------------
+
+* [[Configuration]] Configuring Asset Compress.
+* [[ini file]] how to create an ini file, and what options are available.
+* [[Javascript files]] Preprocessing steps available for Javascript.
+* [[CSS files]] Preprocessing steps available for CSS.
+* [[Shell]] The asset compress shell, used for generating and clearing build files.
+* [[Helper Usage]] Using the AssetCompress helper in your application.
+
+
+Javascript library
+##################
+
+In addition to the server side helper class, AssetCompress comes with a compact Javascript library that includes tools to include additional javascript files at dynamically.  You can attach a callback to be fired when the concatenated file is loaded.  This pattern is ideal for lazy loading class objects and implementing those classes from inside a dom ready event.
+
+:: 
+
+	$(document).ready(function () {
+		AssetCompress.load('Beer', 'Pizza', function () {
+			//do something now that Beer and Pizza have arrived.
+		});
+	});
+
+``load()`` takes any number of arguments which are the CamelCased versions of the files you wish to load.  If the last argument is a function, it will be called once the concatenated file is loaded.  The targeted build file from the javascript library is the underscored version of all the objects appended together.  The above example would create ``beer_pizza.js`` if caching files was enabled.
