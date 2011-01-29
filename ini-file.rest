@@ -1,0 +1,59 @@
+######################
+Ini File Configuration
+######################
+
+Asset Compress like my other plugins is configured with an ini file. The config file should be put in ``app/config/asset_compress.ini``. If that file does not exist the default config file included in the plugin will be used.  The sections in the ini file are detailed below
+
+General
+=======
+
+Defines general plugin behaviour.
+
+* ``baseUrl`` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. ``http://cdn.example.com``.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
+
+::
+
+	[General]
+	baseUrl = http://cdn.example.com
+
+Javascript
+==========
+
+Defines the settings for Javascript compression.
+
+* ``searchPaths`` An array of search paths to find files on.  You can use APP and WEBROOT constants in the paths to keep your config file relative.
+* ``stripComments`` a boolean, set to true to have AssetCompress strip comments from generated files.
+* ``cacheFilePath`` The path where cached files should be saved. You can use APP and WEBROOT constants in the paths to keep your config file relative.
+* ``cacheFiles`` boolean, set to true to enable caching.
+* ``filters`` An array of filters configured see [[filters]] for more information.
+* ``timestamp`` set to true to enable timestamps on built files.
+
+::
+
+	[Javascript]
+	searchPaths[] = WEBROOT/js/
+	searchPaths[] = WEBROOT/js/classes/
+	stripComments = true
+	cacheFilePath = WEBROOT/cache_js/
+	cacheFiles = true
+	filters[] = JsMin
+
+Css
+===
+
+Defines the settings for CSS compression.
+
+* ``searchPaths`` An array of search paths to find files on.  You can use APP and WEBROOT constants in the paths to keep your config file relative.
+* ``stripComments`` a boolean, set to true to have AssetCompress strip comments from generated files.
+* ``cacheFilePath`` The path where cached files should be saved. You can use APP and WEBROOT constants in the paths to keep your config file relative.
+* ``cacheFiles`` boolean, set to true to enable caching.
+* ``filters`` An array of filters configured see [[filters]] for more information.
+* ``timestamp`` set to true to enable timestamps on built files.
+
+::
+ 
+	[Css]
+	searchPaths[] = WEBROOT/css/
+	stripComments = true
+	cacheFilePath = WEBROOT/cache_css/
+	cacheFiles = true
