@@ -27,13 +27,15 @@ After adding the helper to your $helpers array, you use it in your views to link
 
 This will create a css file with hash of the included css files, and a javascript file named after the hash of the include javascript files.  These files willl contain the concatenation and processed versions of the files linked.
 
-Here's a slightly more detailed example involving CakePHP **layout (.ctp)** files, while conforming to the *Yahoo Best Practices (YSlow)* guidelines which promotes the loading of external scripts AFTER the page content has been loaded:
+Here's a slightly more detailed example involving CakePHP **layout (.ctp)** files, while conforming to the **Yahoo Best Practices (YSlow)** guidelines which promotes the loading of external scripts AFTER the page content has been loaded:
 ::
 	<?php
+	// Combine & Minify CSS
 	$this->AssetCompress->css( 'style' );
 	$this->AssetCompress->css( 'jquery-ui-1.8.10.custom' );
-	$this->AssetCompress->script( 'jquery/jquery-1.5.1.min', 'app' );
-	$this->AssetCompress->script( 'jquery/plugins/jquery-ui-1.8.10.custom.min', 'app' );
+	// Combine & Minify JS
+	$this->AssetCompress->script( 'jquery/jquery-1.5.1.min' );
+	$this->AssetCompress->script( 'jquery/plugins/jquery-ui-1.8.10.custom.min' );
 	echo $html->docType( 'xhtml-trans' );
 	?> 
 	<html xmlns="http://www.w3.org/1999/xhtml">
