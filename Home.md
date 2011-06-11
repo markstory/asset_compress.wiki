@@ -10,7 +10,6 @@ Usage and helpful information
 -----------------------------
 
 * [[Configuration]] Configuring Asset Compress.
-* [[ini file]] how to create an ini file, and what options are available.
 * [[Javascript files]] Preprocessing steps available for Javascript.
 * [[Processors]] Manipulating content before its concatenated.
 * [[Filters]] Filtering the concatenated output.
