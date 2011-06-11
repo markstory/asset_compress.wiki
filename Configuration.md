@@ -1,0 +1,87 @@
+
+Configuration
+=============
+
+Asset Compress like my other plugins is configured with an ini file. The config file should be put in `app/config/asset_compress.ini`. 
+
+The primary way of configuring AssetCompress is through the ini file.  The ini file is used to configure where asset compress looks for files to compress. You can see ini file for more information on how to setup an ini file.
+
+The ini file is broken into a number of sections, that allow you to define general behavior for file extensions as well as define build files, and provide filter configuration.
+
+A sample ini file would look like:
+
+	; Provide general configuration information
+	[General]
+	debug = true
+	baseUrl = http://cdn.example.com
+
+	; Define an extension type.
+	; build targets are prefixed with this value
+	; are connected when the ini file is parsed.
+	[js]
+	timestamp = true
+	paths[] = WEBROOT/js/*
+	cachePath = WEBROOT/cache_js
+	filters[] = sprockets
+	filters[] = jsyuicompressor
+
+	; filters can have configuration as well.
+	[filter_jsyuicompressor]
+	path = /path/to/yuicompressor
+
+	[filter_uglify]
+	path = /path/to/uglify-js
+
+	; Each target should have a section defining the files
+	; everything after js_ is considered the build file.
+	; all files included in the build are relative to the parent 
+	; paths key.
+	;
+	; targets can include their own filters.
+	[js_libs.js]
+	files[] = jquery.js
+	files[] = mootools.js
+	files[] = class.js
+	filters[] = uglify
+
+	; Create the CSS extension
+	[css]
+	paths[] = WEBROOT/css/
+	cachePath = WEBROOT/cache_css
+
+	[css_all.css]
+	files[] = layout.css
+	filters[] = cssmin
+
+There are a number of sections to a configuration file, so we'll go through them one at a time.
+
+General
+-------
+
+The first section in the above file, is the `[General]` section. It allows you to define plugin wide behavior, such as the debug mode, and baseUrl that assets should be linked to. Possible keys:
+
+* `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
+* `debug` Setting this value to true, will disable any output filters in use, which generally results in un-minified assets.  This generally makes debugging easier.
+
+Extension sections, js and css
+------------------------------
+
+Extension settings allow you to define the basic behavior for file extensions AssetCompress will be handling.  Normally there are sections for `[js]` and `[css]`.  The section name should match the extension of the files being built. Each section can define the following keys:
+
+* `timestamp` Should generated assets have timestamps included in their filenames.
+* `paths[]` The paths that AssetCompress will find the component files for a build file.  You can have as many paths as necessary and they will be searched in the order defined.  The `APP` and `WEBROOT` constants will be replaced with the correct values.
+* `cachePath` The path assets should be 'cached' or saved to once built.  This value needs to be set if you want to generate static build files with the plugin.
+* `filters[]` Define any number of [[filters]] to be applied to the _all_ the built assets with this extension.  The filters will be applied in the order they are defined.
+
+Build file sections
+-------------------
+
+Build file sections start off with the extension, an underscore, and the build file path/name.  For example, in the sample file above `[js_libs.js]` defines a javascript build file named `libs.js`.  Build file sections can have the following keys:
+
+* `files[]` The files that compose this build file.  Files will be concatenated in the order they are defined in this setting.  Files are located on the extensions `paths[]`.  If a file is not found an exception is raised.
+* `filters[]` Additional filters that are applied to this build.  Additional filters will be merged in with the extension wide filters, and be applied aftewards.
+
+Filter configuration sections
+-----------------------------
+
+Filters can have settings defined for them.  These settings are passed into the filters, `settings()` method.  There is no list of generally supported keys, as each filter has different requirements.  Filter sections are prefixed by `filter_` and then the name of the filter.  So `[filter_uglifyjs]` defines the settings for the `uglifyjs` filter.
