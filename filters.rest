@@ -1,24 +1,38 @@
-#######
-Filters
-#######
+AssetCompress comes with several built-in filters. Filters are used to transform assets before and/or after they are concatenated together.  Filters allow you to connect pre-processors like CoffeeScript, or LESSCSS, as well as add minifiers like YUICompressor, or UglifyJs into your CakePHP application.  Filters are configured in the [[Configuration]] file.
 
-AssetCompress comes with two built-in filters,  ``JsMin`` and ``CssMin``.  These are filters for the `JsMin <http://github.com/rgrove/jsmin-php>`_ and `CssMin <http://code.google.com/p/cssmin>`_ libraries respectively.  You can use these filters by adding them to your [[ini file]].
+Built in filters
+----------------
+
+There are a number of built-in filter that cover both pre and post processing. Filters generally implement one or both of the following methods:
+
+* `input($filename, $contents)` Used to pre-process files before they are concatenated.  This is a good place to integrate processors like CoffeeScript, Sass, or LessCSS. input() is called once for each file that is part of build target. It should return the altered file contents.
+* `output($filename, $contents)` Used to post-process a concatenated file.  This is a good place to apply minifiers such as YUICompressor, or Google Closure Compiler.  This method is called once for the build file being generated. It should return the altered file contents.
+
+Javascript
+----------
+
+* `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path..  
+* `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path.
+* `Sprockets` Provides a pre processing step that inlines dependencies using special comments.  Comments of `//= require <file>` or `//= require "file"` are replaced with the contents of the required file.  Includes done with `""` imply that the file is in the same directory as the current file, whereas files included with `<>` imply that AssetCompress should search all the defined javascript paths for the file.
+ 
+CSS
+---
+
+* `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/cssmin.php` by default.  You can configure this using the `path` option.
+* `YuiCss` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path.
 
 Creating your own filters
 =========================
 
-Creating your own filters is pretty easy and just needs you to create a filter class that implements the ``AssetFilterInterface``.  This interface only requires one method - ``filter()``.  You put the files for filters in ``app/libs/asset_compress/filter_name.php``.
-
-::
+Creating your own filters is pretty easy and just needs you to create a filter class that implements the `AssetFilterInterface`.  This interface requires 3 methods, `settings($settings)`, `input($file, $contents)` and `output($file, $contents)`.  You can also extend `AssetFilter` which includes empty methods for the interface.  You put the files for filters in ``app/libs/asset_compress/filter/name.php``.
 
 	<?php
 
-	App::import('Model', 'AssetCompress.AssetFilterInterface');
+	App::import('Lib', 'AssetCompress.AssetFilterInterface');
 	App::import('Vendor', 'JsMin', array('file' => 'JSMin/JSMin.php'));
 	
 	class JsMinFilter implements AssetFilterInterface {
-		public function filter($input) {
-			$output = JsMin::minify($input);
-			return $output;
+		public function output($file, $contents) {
+			return JsMin::minify($contents);
 		}
 	}
