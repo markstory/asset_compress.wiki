@@ -4,7 +4,7 @@ Asset Compress is a plugin for CakePHP that can help you reduce the number of HT
 Installation
 ============
 
-Download the plugin and place on one of your plugin paths.  Depending on whether or not you use caching, you may need to create some additional directories in your webroot, and some extra routes.  See below for more details.
+Download the plugin and place on one of your plugin paths.  Depending on whether or not you use caching, you may need to create some additional directories in your webroot.  See below for more details.
 
 Usage and helpful information
 -----------------------------
