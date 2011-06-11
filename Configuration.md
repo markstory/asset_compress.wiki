@@ -1,10 +1,7 @@
-
 Configuration
 =============
 
-Asset Compress like my other plugins is configured with an ini file. The config file should be put in `app/config/asset_compress.ini`. 
-
-The primary way of configuring AssetCompress is through the ini file.  The ini file is used to configure where asset compress looks for files to compress. You can see ini file for more information on how to setup an ini file.
+Asset Compress like my other plugins is configured with an ini file. The config file should be put in `app/config/asset_compress.ini`. The primary way of configuring AssetCompress is through the ini file.  The ini file is used to configure where asset compress looks for files to compress.
 
 The ini file is broken into a number of sections, that allow you to define general behavior for file extensions as well as define build files, and provide filter configuration.
 
@@ -79,7 +76,7 @@ Build file sections
 Build file sections start off with the extension, an underscore, and the build file path/name.  For example, in the sample file above `[js_libs.js]` defines a javascript build file named `libs.js`.  Build file sections can have the following keys:
 
 * `files[]` The files that compose this build file.  Files will be concatenated in the order they are defined in this setting.  Files are located on the extensions `paths[]`.  If a file is not found an exception is raised.
-* `filters[]` Additional filters that are applied to this build.  Additional filters will be merged in with the extension wide filters, and be applied aftewards.
+* `filters[]` Additional [[filters]] that are applied to this build.  Additional filters will be merged in with the extension wide filters, and be applied aftewards.
 
 Filter configuration sections
 -----------------------------
