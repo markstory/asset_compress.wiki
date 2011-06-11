@@ -13,3 +13,4 @@ Usage and helpful information
 * [[Filters]] Filtering the concatenated output.
 * [[Shell]] The asset compress shell, used for generating and clearing build files.
 * [[Helper Usage]] Using the AssetCompress helper in your application.
+* [[Troubleshooting]] WTF, and how you might be able to fix it.
