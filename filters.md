@@ -62,3 +62,8 @@ Will inline `./other_class.js` where the require statement was.  `other_class.js
 Would include the first `my_library.js` file found on any of the paths.
 
 **Note** The `provides` directive supported by sprockets is not implemented by AssetCompress.
+
+ImportInlineFilter
+------------------
+
+ImportInlineFilter inlines CSS import statements.  Statements like `@import('reset.css');` will be replaced by the contents of the named file.  Paths are relative to the current file.
