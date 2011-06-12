@@ -60,7 +60,7 @@ The first section in the above file, is the `[General]` section. It allows you t
 
 * `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
 * `debug` Setting this value to true, will disable any output filters in use, which generally results in un-minified assets.  This generally makes debugging easier.
-* `writeCache` Setting this to true will cause the AssetsController to write cache files as unbuilt assets are requested.  This has no effect on the [[Build Shell]]
+* `writeCache` Setting this to true will cause the AssetsController to write cache files as unbuilt assets are requested.  This has no effect on the [[Shell]].
 
 Extension sections, js and css
 ------------------------------
