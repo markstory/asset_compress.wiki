@@ -36,3 +36,29 @@ Creating your own filters is pretty easy and just needs you to create a filter c
 			return JsMin::minify($contents);
 		}
 	}
+
+Specific Filters
+================
+
+Certain filters provide additional features you can use in your assets.
+
+SprocketsFilter
+---------------
+
+Asset Compress implements several features from sprockets. This helps you write more manageable source code with less insanity.
+
+### //= require
+
+`//= require` allows you to create dependencies between to javascript files.  It works very similar to how require works in PHP.  Files can be required in from any of the `paths[]` configured in your ini file. Each file will only be included once into each build file by Asset Compress, so there is no need to worry about double including a file into a build file.
+
+There are two flavours of `//= require`.  The first is **same directory** requiring, which loads other files from the same directory or higher directories from the current file.
+
+	//= require "other_class"
+
+Will inline `./other_class.js` where the require statement was.  `other_class.js` will also be processed for any require directives as well. The second type of require is **all directory** requiring.  All directory requiring will include the first file with the matching name on **any** of the defined `paths[]`.
+
+	//= require <my_library>
+
+Would include the first `my_library.js` file found on any of the paths.
+
+**Note** The `provides` directive supported by sprockets is not implemented by AssetCompress.
