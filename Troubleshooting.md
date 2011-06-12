@@ -1,0 +1,3 @@
+### My CSS images are busted when I use the build files.
+
+This is often caused by having relative paths to images in your CSS.  Either using an absolute path, or making it so your build file and source file have the same path structure can help.
