@@ -6,8 +6,9 @@ Installation
 
 Download the plugin and place on one of your plugin paths.  Depending on whether or not you use caching, you may need to create some additional directories in your webroot.  See below for more details.
 
-Usage and helpful information
------------------------------
+
+Usage
+-----
 
 * [[Configuration]] Configuring Asset Compress. Defining build files and plugin behaviour.
 * [[Filters]] Filtering the concatenated output.
