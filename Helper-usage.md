@@ -34,18 +34,18 @@ The above call, would generate 3 `<link />` tags. **Note** including 'raw' asset
 Working with dynamic build files
 ================================
 
-When quickly building out features, or testing whether or not a new build file will help performance, its often useful to define build files on the fly in your views.  You can do this using the 'addCss()', and 'addJs()' methods:
+When quickly building out features, or testing whether or not a new build file will help performance, its often useful to define build files on the fly in your views.  You can do this using the 'addCss()', and 'addScript()' methods:
 
-	$this->AssetCompress->addJs(array('jquery.js', 'jquery-ui.js'), 'jquery-combined.js');
+	$this->AssetCompress->addScript(array('jquery.js', 'jquery-ui.js'), 'jquery-combined.js');
 
 This will create a new build file called `jquery-combined.js` and the result will be the two files combined.  You can choose to omit the build file name as well, and an md5 of the component filenames will be used.
 
-	$this->AssetCompress->addJs(array('jquery.js', 'jquery-ui.js'));
+	$this->AssetCompress->addScript(array('jquery.js', 'jquery-ui.js'));
 
 
 By default AssetCompress merges everything into a single build file called `:hash-default`.  This is a magic build file whose name will be the md5() of all the filenames included in it.  You can also create your own magic build files by prefixing the build target with `:hash-`.
 
-**Note**: The `addCss()` method works the same as `addJs()`.
+**Note**: The `addCss()` method works the same as `addScript()`.
 
 Including dynamically defined build files
 -----------------------------------------
@@ -56,7 +56,7 @@ Once you've defined some build files in your views, you will probably want to in
 	echo $this->AssetCompress->includeCss();
 
 You can also include all of the runtime defined assets - both javascript and css - using
-`$this->AssetCompress->includeAssets()`. The result of these methods is one file for each build file declared using `addCss()` and `addJs()`.  Files defined in the [[Configuration]] file **will not** be included using `includeJs`, `includeCss`, or `includeAssets`.will create a css file with hash of the included css files, and a javascript file named after the hash of the include javascript files.  These files willl contain the concatenation and processed versions of the files linked.
+`$this->AssetCompress->includeAssets()`. The result of these methods is one file for each build file declared using `addCss()` and `addScript()`.  Files defined in the [[Configuration]] file **will not** be included using `includeJs`, `includeCss`, or `includeAssets`.will create a css file with hash of the included css files, and a javascript file named after the hash of the include javascript files.  These files willl contain the concatenation and processed versions of the files linked.
 
 Here's a slightly more detailed example involving CakePHP **layout (.ctp)** files, while conforming to the **Yahoo Best Practices (YSlow)** guidelines which promote the loading of external scripts AFTER the page content has been loaded::
 
