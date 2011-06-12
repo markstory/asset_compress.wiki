@@ -14,7 +14,7 @@ Once you've defined build files, either through the [[Configuration]] file, or a
 	echo $this->AssetCompress->css('site.css', $options);
 	echo $this->AssetCompress->script('libs.js', $options);
 
-Both of these methods work in a similar way.  If asset caching is disabled, a compressed asset is generated on the fly using the built-in controller.  If asset caching is enabled, and the helper is able to locate the generated build file, it will link to that file instead.  This process is transparent, and depends on the [[Configuation]] values set. `$options` allows you to set any attributes on the generated tag, and includes the special key `raw`.
+Both of these methods work in a similar way.  If asset caching is disabled, a compressed asset is generated on the fly using the built-in controller.  If asset caching is enabled, and the helper is able to locate the generated build file, it will link to that file instead.  This process is transparent, and depends on the [[Configuration]] values set. `$options` allows you to set any attributes on the generated tag, and includes the special key `raw`.
 
 Including all the components for a build file
 ---------------------------------------------
