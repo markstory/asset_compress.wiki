@@ -1,38 +1,93 @@
-############
-Helper usage
-############
-
-To integrate AssetCompress with your CakePHP application, first download and install the plugin, and create an [[ini file]].  Once you have an ini file you can load the helper and start compressing some assets::
+The AssetCompressHelper allows you to easily link to and define build files in your views. First start off by linking
+the helper in your Controller:
 
 	public $helpers = array(
 		'AssetCompress.AssetCompress'
 	);
 
-After adding the helper to your $helpers array, you use it in your views to link assets together into target build files.  The two methods for doing this are ``css()`` and ``script()``.  Much like their ``HtmlHelper`` counter parts, these methods allow you to link files into your pages.  However, they also allow you to specify the target build file.  All files added to a 'build' file will be compressed together into one file.  Each build file will be delivered as a separate asset.  Files in build files will be combined in the order you add them. I normally add files from the view into one build file, and files from the layout or application global files into another build file.  This minimizes the number of HTTP request made but still allows you to minimize each files size. In the head of my layout I do the following::
+After adding the helper to your `$helpers` array, you can use the helper in two ways.  First, you can link to build
+files defined in your [[Configuration]] file.  Second, you can use the helper to define dynamic build files, that
+can then be linked into your HTML.
 
-	$this->AssetCompress->css('base');
-	$this->AssetCompress->css('geshi');
-	
-	$this->AssetCompress->script('mootools_packed');
-	$this->AssetCompress->script('mootools_more_packed');
-	$this->AssetCompress->script('mark-story');
-	$this->AssetCompress->script('hashgrid');
-	
-	echo $this->AssetCompress->includeAssets();
-	echo $scripts_for_layout;
+Linking to assets
+=================
 
-This will create a css file with hash of the included css files, and a javascript file named after the hash of the include javascript files.  These files willl contain the concatenation and processed versions of the files linked.
+Once you've defined build files, either through the [[Configuration]] file, or as dynamic build files, you can output
+the HTML tags that link the assets to your page.  `$this->AssetCompress->css()` and `$this->AssetCompress->script()`
+let you create those tags.
+
+	echo $this->AssetCompress->css('site.css', $options);
+	echo $this->AssetCompress->script('libs.js', $options);
+
+Both of these methods work in a similar way.  If asset caching is disabled, a compressed asset is generated on the fly
+using the built-in controller.  If asset caching is enabled, and the helper is able to locate the generated build file,
+it will link to that file instead.  This process is transparent, and depends on the [[Configuation]] values set.
+`$options` allows you to set any attributes on the generated tag, and includes the special key `raw`.
+
+Including all the components for a build file
+---------------------------------------------
+
+Sometimes when you are having trouble debugging an issue, its helpful to include all the component files for a build
+file.  You can use the `raw` option to force the helper to generate tags pointing to all the parts of build file instead
+of the build file:
+
+	echo $this->AssetCompress->css('site.css', array('raw' => true));
+
+If site.css had been defined as using the following files:
+
+- reset.css
+- grid.css
+- styles.css
+
+The above call, would generate 3 `<link />` tags. **Note** including 'raw' assets will skip all processing steps, so
+files that need a pre-processing step applied, may not work correctly.
+
+Working with dynamic build files
+================================
+
+When quickly building out features, or testing whether or not a new build file will help performance, its often useful
+to define build files on the fly in your views.  You can do this using the 'addCss()', and 'addJs()' methods:
+
+	$this->AssetCompress->addJs(array('jquery.js', 'jquery-ui.js'), 'jquery-combined.js');
+
+This will create a new build file called `jquery-combined.js` and the result will be the two files combined.  You can
+choose to omit the build file name as well, and an md5 of the component filenames will be used.
+
+	$this->AssetCompress->addJs(array('jquery.js', 'jquery-ui.js'));
+
+
+By default AssetCompress merges everything into a single build file called `:hash-default`.  This is a magic build file whose name will be the md5() of all the filenames included in it.  You can also create your own magic build files by prefixing the build target with `:hash-`.
+
+**Note**: The `addCss()` method works the same as `addJs()`.
+
+Including dynamically defined build files
+-----------------------------------------
+
+Once you've defined some build files in your views, you will probably want to include them in either the head or bottom
+of the body in your layout.  Since you may or may not know the names of the build files - due to md5 names.  There are
+generic methods to include all dynamically defined build files:
+
+	echo $this->AssetCompress->includeJs();
+	echo $this->AssetCompress->includeCss();
+
+You can also include all of the runtime defined assets - both javascript and css - using
+`$this->AssetCompress->includeAssets()`. The result of these methods is one file for each build file declared using
+`addCss()` and `addJs()`.  Files defined in the [[Configuration]] file **will not** be included using `includeJs`,
+`includeCss`, or `includeAssets`.will create a css file with hash of the included css files, and a javascript file named
+after the hash of the include javascript files.  These files willl contain the concatenation and processed versions of
+the files linked.
 
 Here's a slightly more detailed example involving CakePHP **layout (.ctp)** files, while conforming to the **Yahoo Best Practices (YSlow)** guidelines which promote the loading of external scripts AFTER the page content has been loaded::
 
 	<?php
 	// Combine & Minify CSS
-	$this->AssetCompress->css( 'style' );
-	$this->AssetCompress->css( 'jquery-ui-1.8.10.custom' );
+	$this->AssetCompress->addCss('style');
+	$this->AssetCompress->addCss('jquery-ui-1.8.10.custom');
+
 	// Combine & Minify JS
-	$this->AssetCompress->script( 'jquery/jquery-1.5.1.min' );
-	$this->AssetCompress->script( 'jquery/plugins/jquery-ui-1.8.10.custom.min' );
-	echo $html->docType( 'xhtml-trans' );
+	$this->AssetCompress->addScript('jquery/jquery-1.5.1.min');
+	$this->AssetCompress->addScript('jquery/plugins/jquery-ui-1.8.10.custom.min');
+	echo $html->docType('xhtml-trans');
 	?> 
 	<html xmlns="http://www.w3.org/1999/xhtml">
 		<head>
@@ -50,42 +105,10 @@ Here's a slightly more detailed example involving CakePHP **layout (.ctp)** file
 		</body>
 	</html>
 
-Creating build files
-====================
-
-Build files are combinations of specific resources in your application that you use in multiple places.  In order to strike a balance between the fewest number of HTTP requests, and maximizing cache usage you usually want to make several build files.  Having multiple build files allows you to layer your application features and maximize cache usage for commonly used components.
-
-You can specify which build file assets end up in, using the second parameter to ``script()`` and ``css()``.
-
-::
-
-	$this->AssetCompress->script('jquery', 'libs');
-	$this->AssetCompress->script('app', 'libs');
-	
-	$this->AssetCompress->script('listpage', 'expenses');
-	$this->AssetCompress->script('expenses', 'expenses');
-
-The above would create two build files, one called ``libs`` and the second called ``expenses``.  You could reuse the ``libs`` build file across many pages.  This means the user would only need to download half the Javascript they would have had to if you had made a single file.  
-
-By default AssetCompress merges everything into a single build file called ``:hash-default``.  This is a magic build file whose name will be the md5() of all the filenames included in it.  You can also create your own magic build files by prefixing the build target with ``:hash-``.
-
 Auto include view and controller Javascript files
 =================================================
 
-The AssetCompressHelper can also automatically include view and controller specific javascript files.  You can disable this behaviour by setting ``$assetCompress->autoInclude = false;`` from your views.  When enabled it will attempt to include a underscored version of the controller and action name from ``WEBROOT/js/views/`` with the build target of ``$controller_$action.js``.  You will also need to have ``WEBROOT/js`` in your ini file's ``searchPaths`` for this feature to work.  View file specific Javascript should be place in a directory that is named after the underscored inflection of the controller name.  If your controller is called ``NinjaTurtlesController`` you files should be in ``ninja_turtles/``.
-
-Timestampping assets made with AssetCompress
-============================================
-
-By adding ``timestamp = true`` to either the ``[Javascript]`` or ``[Css]`` sections in your ini file, you can enable build file timestampping.  Timestamps on build files provide an easy way to invalidate browser caching, as the file names change when the build time file is updated.  Unlike some implementation of timestampped assets, AssetCompress does not use the filemtime of the files.  Instead it uses a special ``asset_compress_build_timestamp`` file in ``app/tmp``.  This file contains the timestamp of the cache file purge.  This was done because both the helper and the models that generate the cache files needed a way to agree on the timestamp to use.  You can clear the timestamp using either the ``clearBuildTimestamp()`` method on either model, or using the ``asset_compress`` console tool.
-
-
-Debugging assets by disabling compression
-=========================================
-
-It may sometimes be useful to include all the separate assets that you've used for a request.  This will circumvent the preprocessing/filtering steps and allow you to include the raw asset files into your resulting page::
-
-    <?php
-    echo $this->AssetCompress->includeAssets(false);
-
-The above will include all the various assets as their raw source files, instead of creating URL's pointing at the build files inside the plugin.
+The AssetCompressHelper can also automatically include view and controller specific javascript files.  You can disable
+this behaviour by setting `$assetCompress->autoInclude = false;` from your views.  When enabled it will attempt to
+include a underscored version of the controller and action name from `WEBROOT/js/views/` with the build target of
+`$controller_$action.js`.  You will also need to have `WEBROOT/js` in your ini file's `paths[]` for this feature to work.  View file specific Javascript should be place in a directory that is named after the underscored inflection of the controller name.  If your controller is called `NinjaTurtlesController` you files should be in `ninja_turtles/`.
