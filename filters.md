@@ -82,3 +82,12 @@ Options:
 
 * `path` - Path in the vendors directory that contains the `CssMin` class.  Defaults to `cssmin/CssMin.php`.
 
+YuiCss
+------
+
+* `path` - Either the absolute path to YUICompressor, or the relative path to YUICompressor inside a vendors directory.
+
+YuiJs
+------
+
+* `path` - Either the absolute path to YUICompressor, or the relative path to YUICompressor inside a vendors directory.
