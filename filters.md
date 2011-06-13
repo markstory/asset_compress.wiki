@@ -37,10 +37,10 @@ Creating your own filters is pretty easy and just needs you to create a filter c
 		}
 	}
 
-Specific Filters
-================
+Filter Documentation
+====================
 
-Certain filters provide additional features you can use in your assets.
+Individual filters provide additional features you can use in your assets. Specific filters accept different configuration options as well.
 
 SprocketsFilter
 ---------------
@@ -67,3 +67,18 @@ ImportInlineFilter
 ------------------
 
 ImportInlineFilter inlines CSS import statements.  Statements like `@import('reset.css');` will be replaced by the contents of the named file.  Paths are relative to the current file.
+
+JsMinFilter
+-----------
+
+Options:
+
+* `path` - Path in the vendors directory that contains the `JsMin` class.  Defaults to `jsmin/jsmin.php`.
+
+CssMinfilter
+------------
+
+Options:
+
+* `path` - Path in the vendors directory that contains the `CssMin` class.  Defaults to `cssmin/CssMin.php`.
+
