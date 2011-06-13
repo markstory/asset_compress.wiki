@@ -85,9 +85,24 @@ Options:
 YuiCss
 ------
 
+Options:
+
 * `path` - Either the absolute path to YUICompressor, or the relative path to YUICompressor inside a vendors directory.
 
 YuiJs
 ------
 
+Options:
+
 * `path` - Either the absolute path to YUICompressor, or the relative path to YUICompressor inside a vendors directory.
+
+LessCss
+-------
+
+Options:
+
+* `ext` The name of the extensions that should be treated as less files.  Defaults to `.less`
+* `path` The path to your nodejs executable. Defaults to `/usr/local/bin/node`
+* `node_path` The path where you installed LessCSS with npm. Defaults to `/usr/local/lib/node_modules`
+
+
