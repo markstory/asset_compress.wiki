@@ -102,7 +102,16 @@ LessCss
 Options:
 
 * `ext` The name of the extensions that should be treated as less files.  Defaults to `.less`
-* `path` The path to your nodejs executable. Defaults to `/usr/local/bin/node`
+* `node` The path to your nodejs executable. Defaults to `/usr/local/bin/node`
 * `node_path` The path where you installed LessCSS with npm. Defaults to `/usr/local/lib/node_modules`
 
+CoffeeScript
+------------
+
+Options:
+
+* `ext` The name of the extensions that should be treated as less files.  Defaults to `.coffee`
+* `node` The path to your nodejs executable. Defaults to `/usr/local/bin/node`
+* `coffee` The path to your coffeescript executable. Defaults to `/usr/local/bin/coffee`
+* `node_path` The path where you installed CoffeeScript with npm. Defaults to `/usr/local/lib/node_modules`
 
