@@ -11,12 +11,12 @@ A sample ini file would look like:
 	[General]
 	writeCache = true
 	debug = true
-	baseUrl = http://cdn.example.com
 
 	; Define an extension type.
 	; build targets are prefixed with this value
 	; are connected when the ini file is parsed.
 	[js]
+	baseUrl = http://cdn.example.com
 	timestamp = true
 	paths[] = WEBROOT/js/*
 	cachePath = WEBROOT/cache_js
@@ -44,6 +44,7 @@ A sample ini file would look like:
 
 	; Create the CSS extension
 	[css]
+	baseUrl = http://cdn.example.com
 	paths[] = WEBROOT/css/
 	cachePath = WEBROOT/cache_css
 
