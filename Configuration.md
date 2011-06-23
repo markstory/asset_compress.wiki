@@ -19,7 +19,7 @@ A sample ini file would look like:
 	baseUrl = http://cdn.example.com
 	timestamp = true
 	paths[] = WEBROOT/js/*
-	cachePath = WEBROOT/cache_js
+	cachePath = WEBROOT/cache_js/
 	filters[] = sprockets
 	filters[] = jsyuicompressor
 
@@ -46,7 +46,7 @@ A sample ini file would look like:
 	[css]
 	baseUrl = http://cdn.example.com
 	paths[] = WEBROOT/css/
-	cachePath = WEBROOT/cache_css
+	cachePath = WEBROOT/cache_css/
 
 	[css_all.css]
 	files[] = layout.css
@@ -70,7 +70,7 @@ Extension settings allow you to define the basic behavior for file extensions As
 
 * `timestamp` Should generated assets have timestamps included in their filenames.
 * `paths[]` The paths that AssetCompress will find the component files for a build file.  You can have as many paths as necessary and they will be searched in the order defined.  The `APP` and `WEBROOT` constants will be replaced with the correct values.
-* `cachePath` The path assets should be 'cached' or saved to once built.  This value needs to be set if you want to generate static build files with the plugin.
+* `cachePath` The path assets should be 'cached' or saved to once built.  This value needs to be set if you want to generate static build files with the plugin.  A trailing slash is required
 * `filters[]` Define any number of [[filters]] to be applied to the _all_ the built assets with this extension.  The filters will be applied in the order they are defined.
 
 Build file sections
