@@ -12,6 +12,7 @@ A sample ini file would look like:
 	writeCache = true
 	debug = true
 	cacheConfig = true
+	timestampFile = true
 
 	; Define an extension type.
 	; build targets are prefixed with this value
@@ -63,6 +64,8 @@ The first section in the above file, is the `[General]` section. It allows you t
 * `debug` Setting this value to true, will disable any output filters in use, which generally results in un-minified assets.  This generally makes debugging easier.
 * `writeCache` Setting this to true will cause the AssetsController to write cache files as unbuilt assets are requested.  This has no effect on the [[Shell]].
 * `cacheConfig` Setting this to true, will cause the parsed & populated configuration object to be cached into CakePHP's Cache class.  It will be stored in the 'asset_compress' Cache configuration.  This lets you store the serialized configuration object in fast storage like Memcache or APC.
+* `timestampFile` Setting this to true tells AssetCompress that you want to use a static timestamp for built assets.  All built assets in extensions that have `timestamp` enabled will have the same timestamp used.  A file with the current 'build' timestamp will be created in `TMP`.  This timestamp will be used by the helper as well for creating links.  This option is most useful when you want to avoid the file searching that the helper uses to find timestampped assets.  It can also be useful in conjunction with CDN/baseUrl configuration.
+
 
 Extension sections, js and css
 ------------------------------
