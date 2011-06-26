@@ -11,6 +11,7 @@ A sample ini file would look like:
 	[General]
 	writeCache = true
 	debug = true
+	cacheConfig = true
 
 	; Define an extension type.
 	; build targets are prefixed with this value
@@ -59,7 +60,6 @@ General
 
 The first section in the above file, is the `[General]` section. It allows you to define plugin wide behavior, such as the debug mode, and baseUrl that assets should be linked to. Possible keys:
 
-* `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
 * `debug` Setting this value to true, will disable any output filters in use, which generally results in un-minified assets.  This generally makes debugging easier.
 * `writeCache` Setting this to true will cause the AssetsController to write cache files as unbuilt assets are requested.  This has no effect on the [[Shell]].
 
@@ -68,6 +68,7 @@ Extension sections, js and css
 
 Extension settings allow you to define the basic behavior for file extensions AssetCompress will be handling.  Normally there are sections for `[js]` and `[css]`.  The section name should match the extension of the files being built. Each section can define the following keys:
 
+* `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
 * `timestamp` Should generated assets have timestamps included in their filenames.
 * `paths[]` The paths that AssetCompress will find the component files for a build file.  You can have as many paths as necessary and they will be searched in the order defined.  The `APP` and `WEBROOT` constants will be replaced with the correct values.
 * `cachePath` The path assets should be 'cached' or saved to once built.  This value needs to be set if you want to generate static build files with the plugin.  A trailing slash is required
@@ -78,6 +79,7 @@ Build file sections
 
 Build file sections start off with the extension, an underscore, and the build file path/name.  For example, in the sample file above `[js_libs.js]` defines a javascript build file named `libs.js`.  Build file sections can have the following keys:
 
+* `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
 * `files[]` The files that compose this build file.  Files will be concatenated in the order they are defined in this setting.  Files are located on the extensions `paths[]`.  If a file is not found an exception is raised.
 * `filters[]` Additional [[filters]] that are applied to this build.  Additional filters will be merged in with the extension wide filters, and be applied aftewards.
 
