@@ -6,10 +6,10 @@ Building files
 Using the shell to build files is ideal when you want to integrate with a build or deployment script.  The build task will generate all the assets defined in your [[Configuration]] file as well as tokenize and scans all your view files for asset helper calls.  It will keep track of which files go into each build file and generate all the build files at once.  One limitation is that files to be included into build files must use strings for the filenames; variables will not be included.
 
     // Will work
-    $this->AssetCompress->css('file', 'target');
+    $this->AssetCompress->css('site.css', 'layout.css');
           
     // Will _not_ work
-    $this->AssetCompress->css($file, 'target');
+    $this->AssetCompress->css($file, 'layout.css');
 
 If you only want to generate files defined in the [[Configuration]] file, you can use:
 
