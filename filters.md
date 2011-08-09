@@ -18,7 +18,7 @@ Javascript
 CSS
 ---
 
-* `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/cssmin.php` by default.  You can configure this using the `path` option.
+* `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/CssMin.php` by default.  You can configure this using the `path` option.
 * `YuiCss` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path.
 
 Creating your own filters
@@ -63,10 +63,10 @@ Would include the first `my_library.js` file found on any of the paths.
 
 **Note** The `provides` directive supported by sprockets is not implemented by AssetCompress.
 
-ImportInlineFilter
+ImportInline
 ------------------
 
-ImportInlineFilter inlines CSS import statements.  Statements like `@import('reset.css');` will be replaced by the contents of the named file.  Paths are relative to the current file.
+ImportInline inlines CSS import statements.  Statements like `@import('reset.css');` will be replaced by the contents of the named file.  Paths are relative to the current file.
 
 JsMinFilter
 -----------
