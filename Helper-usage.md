@@ -86,6 +86,8 @@ Here's a slightly more detailed example involving CakePHP **layout (.ctp)** file
 		</body>
 	</html>
 
+*Note* Dynamic build files will only work through the controller while debug > 0.  Before deploying you should run the [[build shell]] to generate static assets.
+
 Auto include view and controller Javascript files
 =================================================
 
