@@ -29,7 +29,9 @@ If site.css had been defined as using the following files:
 - grid.css
 - styles.css
 
-The above call, would generate 3 `<link />` tags. **Note** including 'raw' assets will skip all processing steps, so files that need a pre-processing step applied, may not work correctly.
+The above call, would generate 3 `<link />` tags. 
+
+**Note** including 'raw' assets will skip all processing steps, so files that need a pre-processing step applied, may not work correctly.
 
 Working with dynamic build files
 ================================
@@ -86,7 +88,7 @@ Here's a slightly more detailed example involving CakePHP **layout (.ctp)** file
 		</body>
 	</html>
 
-*Note* Dynamic build files will only work through the controller while debug > 0.  Before deploying you should run the [[build shell]] to generate static assets.
+**Note** Dynamic build files will only work through the controller while debug > 0.  Before deploying you should run the [[shell]] to generate static assets.
 
 Auto include view and controller Javascript files
 =================================================
