@@ -81,7 +81,7 @@ Extension settings allow you to define the basic behavior for file extensions As
 Build file sections
 -------------------
 
-Build file sections contain the build file name.  For example, in the sample file above `[libs.js]` defines a javascript build file named `libs.js`.  Build file sections can have the following keys:
+Build file sections contain the build file name.  For example, in the sample file above `[libs.js]` defines a javascript build file named `libs.js`.  Build files need to be unique across your entire application.  Defining duplicate build files will result in the last defined one being used.  Build file sections can have the following keys:
 
 * `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
 * `files[]` The files that compose this build file.  Files will be concatenated in the order they are defined in this setting.  Files are located on the extensions `paths[]`.  If a file is not found an exception is raised.
