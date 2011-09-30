@@ -38,7 +38,7 @@ A sample ini file would look like:
 	; paths key.
 	;
 	; targets can include their own filters.
-	[js_libs.js]
+	[libs.js]
 	files[] = jquery.js
 	files[] = mootools.js
 	files[] = class.js
@@ -50,7 +50,7 @@ A sample ini file would look like:
 	paths[] = WEBROOT/css/
 	cachePath = WEBROOT/cache_css/
 
-	[css_all.css]
+	[all.css]
 	files[] = layout.css
 	filters[] = cssmin
 
@@ -81,7 +81,7 @@ Extension settings allow you to define the basic behavior for file extensions As
 Build file sections
 -------------------
 
-Build file sections start off with the extension, an underscore, and the build file path/name.  For example, in the sample file above `[js_libs.js]` defines a javascript build file named `libs.js`.  Build file sections can have the following keys:
+Build file sections contain the build file name.  For example, in the sample file above `[libs.js]` defines a javascript build file named `libs.js`.  Build file sections can have the following keys:
 
 * `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
 * `files[]` The files that compose this build file.  Files will be concatenated in the order they are defined in this setting.  Files are located on the extensions `paths[]`.  If a file is not found an exception is raised.
