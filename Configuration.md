@@ -10,7 +10,6 @@ A sample ini file would look like:
 	; Provide general configuration information
 	[General]
 	writeCache = true
-	debug = true
 	cacheConfig = true
 	timestampFile = true
 
