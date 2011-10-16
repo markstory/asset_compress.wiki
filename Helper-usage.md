@@ -65,11 +65,11 @@ Here's a slightly more detailed example involving CakePHP **layout (.ctp)** file
 	<?php
 	// Combine & Minify CSS
 	$this->AssetCompress->addCss('style');
-	$this->AssetCompress->addCss('jquery-ui-1.8.10.custom');
+	$this->AssetCompress->addCss('jquery-ui');
 
 	// Combine & Minify JS
-	$this->AssetCompress->addScript('jquery/jquery-1.5.1.min');
-	$this->AssetCompress->addScript('jquery/plugins/jquery-ui-1.8.10.custom.min');
+	$this->AssetCompress->addScript('jquery/jquery.min');
+	$this->AssetCompress->addScript('jquery/plugins/jquery-ui.min');
 	echo $html->docType('xhtml-trans');
 	?> 
 	<html xmlns="http://www.w3.org/1999/xhtml">
