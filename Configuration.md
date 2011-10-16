@@ -11,7 +11,6 @@ A sample ini file would look like:
 	[General]
 	writeCache = true
 	cacheConfig = true
-	timestampFile = true
 
 	; Define an extension type.
 	; build targets are prefixed with this value
@@ -63,8 +62,6 @@ The first section in the above file, is the `[General]` section. It allows you t
 * `debug` Setting this value to true, will disable any output filters in use, which generally results in un-minified assets.  This generally makes debugging easier.
 * `writeCache` Setting this to true will cause the AssetsController to write cache files as unbuilt assets are requested.  This has no effect on the [[Shell]].
 * `cacheConfig` Setting this to true, will cause the parsed & populated configuration object to be cached into CakePHP's Cache class.  It will be stored in the 'asset_compress' Cache configuration.  This lets you store the serialized configuration object in fast storage like Memcache or APC.
-* `timestampFile` Setting this to true tells AssetCompress that you want to use a static timestamp for built assets.  All built assets in extensions that have `timestamp` enabled will have the same timestamp used.  A file with the current 'build' timestamp will be created in `TMP`.  This timestamp will be used by the helper as well for creating links.  This option is most useful when you want to avoid the file searching that the helper uses to find timestampped assets.  It can also be useful in conjunction with CDN/baseUrl configuration.
-
 
 Extension sections, js and css
 ------------------------------
@@ -72,10 +69,15 @@ Extension sections, js and css
 Extension settings allow you to define the basic behavior for file extensions AssetCompress will be handling.  Normally there are sections for `[js]` and `[css]`.  The section name should match the extension of the files being built. Each section can define the following keys:
 
 * `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
-* `timestamp` Should generated assets of the given extension have timestamps included in their filenames. This is useful when you want to bust browser caches when files change.
+* `timestamp` Should generated assets of the given extension have timestamps included in their filenames. This is useful when you want to bust browser caches when files change. See the section on timestamps for more information.
 * `paths[]` The paths that AssetCompress will find the component files for a build file.  You can have as many paths as necessary and they will be searched in the order defined.  The `APP` and `WEBROOT` constants will be replaced with the correct values.
 * `cachePath` The path assets should be 'cached' or saved to once built.  This value needs to be set if you want to generate static build files with the plugin.  A trailing slash is required
 * `filters[]` Define any number of [[filters]] to be applied to the _all_ the built assets with this extension.  The filters will be applied in the order they are defined.
+
+Timestampping
+-------------
+
+If you set `timestamp = true` for an extension, AssetCompress will generate files with timestamps.  In addition it will create the file `TMP/asset_compress_build_time`.  This file contains an array of build files and their timestamps.  It should be deployed with your application, as it contains information used by the plugin to locate and correctly link to build files.  If `General.cacheConfig` is true, the build times will be stored in the `asset_compress` cache config.  This can be used to reduce file IO by putting timestamps in a faster cache engine.
 
 Build file sections
 -------------------
