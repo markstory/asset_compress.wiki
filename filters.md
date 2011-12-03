@@ -1,4 +1,4 @@
-AssetCompress comes with several built-in filters. Filters are used to transform assets before and/or after they are concatenated together.  Filters allow you to connect pre-processors like CoffeeScript, or LESSCSS, as well as add minifiers like YUICompressor, or UglifyJs into your CakePHP application.  Filters are configured in the [[Configuration]] file.
+AssetCompress comes with several built-in filters. Filters are used to transform assets before and/or after they are concatenated together.  Filters allow you to connect pre-processors like CoffeeScript, or LessCSS, as well as add minifiers like YUICompressor, or UglifyJs into your CakePHP application.  Filters are configured in the [[Configuration]] file.
 
 Built in filters
 ----------------
@@ -14,12 +14,15 @@ Javascript
 * `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path..  
 * `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path.
 * `Sprockets` Provides a pre processing step that inlines dependencies using special comments.  Comments of `//= require <file>` or `//= require "file"` are replaced with the contents of the required file.  Includes done with `""` imply that the file is in the same directory as the current file, whereas files included with `<>` imply that AssetCompress should search all the defined javascript paths for the file.
+* `UglifyJs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system.
+* `CoffeeScript` Integrates with `coffee-script` allowing you to easily write code in coffeescript.  Requires both nodejs and coffee-script to be installed on your system.
  
 CSS
 ---
 
 * `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/CssMin.php` by default.  You can configure this using the `path` option.
 * `YuiCss` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path.
+* `LessCSS` connects with LessCSS, allowing you to write css with LESS.  Requires nodejs and less-css to be installed on your system.
 
 Creating your own filters
 =========================
