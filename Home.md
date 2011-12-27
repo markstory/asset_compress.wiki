@@ -24,7 +24,7 @@ Usage
 Creating your first build file
 ------------------------------
 
-After downloading the AssetCompress plugin and putting it in your applications `plugins` directory, you should create your ini file.  To start off with add the following to `app/configs/asset_compress.ini`
+After downloading the AssetCompress plugin and putting it in your applications `plugins` directory, you should create your ini file.  To start off with add the following to `app/Config/asset_compress.ini`
 
     [General]
     debug = true
