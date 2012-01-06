@@ -1,5 +1,7 @@
 AssetCompress comes with several built-in filters. Filters are used to transform assets before and/or after they are concatenated together.  Filters allow you to connect pre-processors like CoffeeScript, or LessCSS, as well as add minifiers like YUICompressor, or UglifyJs into your CakePHP application.  Filters are configured in the [[Configuration]] file.
 
+Compression filters e.g. CssMinFilter, JsMinFilter will not compress the output when core.php debug is > 0.  Compression will only be applied in production (debug = 0)
+
 Built in filters
 ----------------
 
