@@ -1,6 +1,8 @@
 AssetCompress comes with several built-in filters. Filters are used to transform assets before and/or after they are concatenated together.  Filters allow you to connect pre-processors like CoffeeScript, or LessCSS, as well as add minifiers like YUICompressor, or UglifyJs into your CakePHP application.  Filters are configured in the [[Configuration]] file.
 
-Compression filters e.g. CssMinFilter, JsMinFilter will not compress the output when core.php debug is > 0.  Compression will only be applied in production (debug = 0)
+#### A note about compression filters
+
+Compression filters e.g. CssMinFilter, JsMinFilter will not compress the output when core.php debug is > 0.  Compression will only be applied in production (debug = 0). This is done to make it easier to debug your assets as minified files can be hard to read, or contain transformations not in the source files.
 
 Built in filters
 ----------------
@@ -8,7 +10,7 @@ Built in filters
 There are a number of built-in filter that cover both pre and post processing. Filters generally implement one or both of the following methods:
 
 * `input($filename, $contents)` Used to pre-process files before they are concatenated.  This is a good place to integrate processors like CoffeeScript, Sass, or LessCSS. input() is called once for each file that is part of build target. It should return the altered file contents.
-* `output($filename, $contents)` Used to post-process a concatenated file.  This is a good place to apply minifiers such as YUICompressor, or Google Closure Compiler.  This method is called once for the build file being generated. It should return the altered file contents. *Note* Output filters are not applied when `Configure::read('debug')` is greater than 0.  This is done to make it easier to debug your assets as minified files can be hard to read, or contain transformations not in the source files.
+* `output($filename, $contents)` Used to post-process a concatenated file.  This is a good place to apply minifiers such as YUICompressor, or Google Closure Compiler.  This method is called once for the build file being generated. It should return the altered file contents.
 
 Javascript
 ----------
