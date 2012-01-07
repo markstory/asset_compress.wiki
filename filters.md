@@ -18,7 +18,7 @@ Javascript
 * `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path. Like all output filters, JsMin will not be applied when debug > 0
 * `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiJs will not be applied when debug > 0
 * `Sprockets` Provides a pre processing step that inlines dependencies using special comments.  Comments of `//= require <file>` or `//= require "file"` are replaced with the contents of the required file.  Includes done with `""` imply that the file is in the same directory as the current file, whereas files included with `<>` imply that AssetCompress should search all the defined javascript paths for the file.
-* `UglifyJs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will not be applied when debug > 0
+* `Uglifyjs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will not be applied when debug > 0
 * `CoffeeScript` Integrates with `coffee-script` allowing you to easily write code in coffeescript.  Requires both nodejs and coffee-script to be installed on your system.
  
 CSS
