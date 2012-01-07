@@ -21,13 +21,13 @@ A sample ini file would look like:
 	paths[] = WEBROOT/js/*
 	cachePath = WEBROOT/cache_js/
 	filters[] = sprockets
-	filters[] = jsyuicompressor
+	filters[] = YuiJs
 
 	; filters can have configuration as well.
-	[filter_jsyuicompressor]
+	[filter_YuiJs]
 	path = /path/to/yuicompressor
 
-	[filter_uglify]
+	[filter_Uglifyjs]
 	path = /path/to/uglify-js
 
 	; Each target should have a section defining the files
@@ -40,7 +40,7 @@ A sample ini file would look like:
 	files[] = jquery.js
 	files[] = mootools.js
 	files[] = class.js
-	filters[] = uglify
+	filters[] = Uglifyjs
 
 	; Create the CSS extension
 	[css]
@@ -104,4 +104,4 @@ Files prefixed with `theme:` or `t:` will be found inside the active theme.  In 
 Filter configuration sections
 -----------------------------
 
-Filters can have settings defined for them.  These settings are passed into the filters, `settings()` method.  There is no list of generally supported keys, as each filter has different requirements.  Filter sections are prefixed by `filter_` and then the name of the filter.  So `[filter_uglifyjs]` defines the settings for the `uglifyjs` filter.
+Filters can have settings defined for them.  These settings are passed into the filters, `settings()` method.  There is no list of generally supported keys, as each filter has different requirements.  Filter sections are prefixed by `filter_` and then the name of the filter.  So `[filter_Uglifyjs]` defines the settings for the `Uglifyjs` filter.
