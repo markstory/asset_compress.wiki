@@ -8,22 +8,22 @@ Built in filters
 There are a number of built-in filter that cover both pre and post processing. Filters generally implement one or both of the following methods:
 
 * `input($filename, $contents)` Used to pre-process files before they are concatenated.  This is a good place to integrate processors like CoffeeScript, Sass, or LessCSS. input() is called once for each file that is part of build target. It should return the altered file contents.
-* `output($filename, $contents)` Used to post-process a concatenated file.  This is a good place to apply minifiers such as YUICompressor, or Google Closure Compiler.  This method is called once for the build file being generated. It should return the altered file contents.
+* `output($filename, $contents)` Used to post-process a concatenated file.  This is a good place to apply minifiers such as YUICompressor, or Google Closure Compiler.  This method is called once for the build file being generated. It should return the altered file contents. *Note* Output filters are not applied when `Configure::read('debug')` is greater than 0.  This is done to make it easier to debug your assets as minified files can be hard to read, or contain transformations not in the source files.
 
 Javascript
 ----------
 
-* `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path..  
-* `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path.
+* `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path. Like all output filters, JsMin will not be applied when debug > 0
+* `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiJs will not be applied when debug > 0
 * `Sprockets` Provides a pre processing step that inlines dependencies using special comments.  Comments of `//= require <file>` or `//= require "file"` are replaced with the contents of the required file.  Includes done with `""` imply that the file is in the same directory as the current file, whereas files included with `<>` imply that AssetCompress should search all the defined javascript paths for the file.
-* `UglifyJs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system.
+* `UglifyJs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will not be applied when debug > 0
 * `CoffeeScript` Integrates with `coffee-script` allowing you to easily write code in coffeescript.  Requires both nodejs and coffee-script to be installed on your system.
  
 CSS
 ---
 
-* `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/CssMin.php` by default.  You can configure this using the `path` option.
-* `YuiCss` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path.
+* `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/CssMin.php` by default.  You can configure this using the `path` option.  Like all output filters, CSSMin will not be applied when debug > 0.
+* `YuiCss` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiCSS will not be applied when debug > 0 
 * `LessCSS` connects with LessCSS, allowing you to write css with LESS.  Requires nodejs and less-css to be installed on your system.
 
 Creating your own filters
