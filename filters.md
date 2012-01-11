@@ -5,12 +5,8 @@ AssetCompress comes with several built-in filters. Filters are used to transform
 Compression filters e.g. CssMinFilter, JsMinFilter will not compress the output when core.php debug is > 0.  Compression will only be applied in production (debug = 0). This is done to make it easier to debug your assets as minified files can be hard to read, or contain transformations not in the source files.
 
 Built in filters
-----------------
+================
 
-There are a number of built-in filter that cover both pre and post processing. Filters generally implement one or both of the following methods:
-
-* `input($filename, $contents)` Used to pre-process files before they are concatenated.  This is a good place to integrate processors like CoffeeScript, Sass, or LessCSS. input() is called once for each file that is part of build target. It should return the altered file contents.
-* `output($filename, $contents)` Used to post-process a concatenated file.  This is a good place to apply minifiers such as YUICompressor, or Google Closure Compiler.  This method is called once for the build file being generated. It should return the altered file contents.
 
 Javascript
 ----------
@@ -26,7 +22,16 @@ CSS
 
 * `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/CssMin.php` by default.  You can configure this using the `path` option.  Like all output filters, CSSMin will not be applied when debug > 0.
 * `YuiCss` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiCSS will not be applied when debug > 0 
-* `LessCSS` connects with LessCSS, allowing you to write css with LESS.  Requires nodejs and less-css to be installed on your system.
+* `LessCSS` connects with LessCSS, allowing you to write css with LESS.  Requires nodejs and less to be installed on your system.
+* `ScssFilter` connects with [Sass](http://sass-lang.com/), allowing you to use sass, and scss in your CSS files.  Requires Ruby and the sass gem to be installed.
+
+Filter API
+----------------
+
+There are a number of built-in filter that cover both pre and post processing. Filters generally implement one or both of the following methods:
+
+* `input($filename, $contents)` Used to pre-process files before they are concatenated.  This is a good place to integrate processors like CoffeeScript, Sass, or LessCSS. input() is called once for each file that is part of build target. It should return the altered file contents.
+* `output($filename, $contents)` Used to post-process a concatenated file.  This is a good place to apply minifiers such as YUICompressor, or Google Closure Compiler.  This method is called once for the build file being generated. It should return the altered file contents.
 
 Creating your own filters
 =========================
@@ -122,3 +127,10 @@ Options:
 * `coffee` The path to your coffeescript executable. Defaults to `/usr/local/bin/coffee`
 * `node_path` The path where you installed CoffeeScript with npm. Defaults to `/usr/local/lib/node_modules`
 
+ScssFilter
+----------
+
+Options:
+
+* `sass` The path to the sass executable.  Defaults to `/usr/bin/sass`.
+* `ext` The extension of files to run through sass.  Defaults to `.scss`.
