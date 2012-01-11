@@ -22,7 +22,7 @@ CSS
 
 * `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/CssMin.php` by default.  You can configure this using the `path` option.  Like all output filters, CSSMin will not be applied when debug > 0.
 * `YuiCss` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiCSS will not be applied when debug > 0 
-* `LessCSS` connects with LessCSS, allowing you to write css with LESS.  Requires nodejs and less to be installed on your system.
+* `LessCSS` connects with [LessCSS](http://lesscss.org/), allowing you to write css with LESS.  Requires nodejs and less to be installed on your system.
 * `ScssFilter` connects with [Sass](http://sass-lang.com/), allowing you to use sass, and scss in your CSS files.  Requires Ruby and the sass gem to be installed.
 
 Filter API
