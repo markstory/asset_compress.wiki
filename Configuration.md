@@ -85,9 +85,12 @@ Build file sections
 Build file sections contain the build file name.  For example, in the sample file above `[libs.js]` defines a javascript build file named `libs.js`.  Build files need to be unique across your entire application.  Defining duplicate build files will result in the last defined one being used.  Build file sections can have the following keys:
 
 * `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
-* `files[]` The files that compose this build file.  Files will be concatenated in the order they are defined in this setting.  Files are located on the extensions `paths[]`.  If a file is not found an exception is raised.  Files can be prefixed with either `t:` or `theme:`.  This indicates that this asset should be found in the active theme. Assets without this prefix will be treated as application assets.
+* `files[]` The files that compose this build file.  Files will be concatenated in the order they are defined in this setting.  Files are located on the extensions `paths[]`.  If a file is not found an exception is raised.  There are a few prefixes that can be used to use files outside the configured paths.  See below for special file types.
 * `filters[]` Additional [[filters]] that are applied to this build.  Additional filters will be merged in with the extension wide filters, and be applied aftewards.
 * `theme` Set to true if the given build contains any theme files. This will tell AssetCompress to generate build files for each theme when running the console app.  And to use the current theme in development mode.
+
+Special file types
+==================
 
 Theme assets
 ------------
@@ -100,6 +103,18 @@ As of 0.5 CakePHP themes work with AssetCompress.  You can define build files th
     files[] = theme:design.css
 
 Files prefixed with `theme:` or `t:` will be found inside the active theme.  In the development controller, the current request's theme will be used.  In the shell, a build file for each installed theme will be generated if possible.  Build files for themes will be prefixed with the theme name to ensure unique files after generation.  If you had a `red` theme, the above build would create `red-app.css` when generated. 
+
+Plugin Assets
+-------------
+
+As of 0.6 you can include assets from plugins.  Plugin assets can be included using a the `p` or `plugin` prefix.
+
+    [app.css]
+    files[] = p:DebugKit:css/debug_toolbar.css
+    files[] = plugin:Blog:css/blog.css
+
+The `plugin` and `p` prefixes are equivalent, and should be followed by the plugin name, and then the relative path from the plugin's `webroot` directory.  Using plugin assets requires that the plugin is loaded via `CakePlugin` in your bootstrap.php. file.
+
 
 Filter configuration sections
 -----------------------------
