@@ -4,39 +4,44 @@ Asset Compress is a plugin for CakePHP that can help you reduce the number of HT
 Installation
 ============
 
-Download the plugin and place on one of your plugin paths.  If you are using CakePHP 2.0, make sure to use the `2.0` branch.  Before using the plugin with CakePHP 2.0, you'll need to load the plugin:
+Download the plugin and place on one of your plugin paths.  If you are using CakePHP 1.3, make sure to use the `1.3` branch.  Before using the plugin with CakePHP 2.0, you'll need to load the plugin:
 
     // in app/Config/bootstrap.php
     CakePlugin::load('AssetCompress');
 
-Depending on whether or not you use caching, you may need to create some additional directories in your webroot. Next up, you'll need a [[Configuration]] file before you can get started with AssetCompress.
+Depending on whether or not you use caching, you may need to create some additional directories in your webroot.
 
+Getting started
+===============
 
-Usage
------
+AssetCompress borrows ideas from other asset packagers like Jammit, and webassets and brings them to CakePHP.  AssetCompress offers an easy to use well integrated solution for optimizing assets in your CakePHP applications.  AssetCompres uses a simple ini file to define the packages your application will use, and helper to integrate those packages into your views + layouts.  A controller is provided to dynamically generate build files for easy development.  A shell is provided to easily generate static files for deployment, so you get the fastest site possible.
 
-* [[Configuration]] Configuring Asset Compress. Defining build files and plugin behaviour.
-* [[Filters]] Filtering the concatenated output.
-* [[Shell]] The asset compress shell, used for generating and clearing build files.
-* [[Helper Usage]] Using the AssetCompress helper in your application.
-* [[Troubleshooting]] WTF, and how you might be able to fix it.
+Defining an ini file
+--------------------
+
+Before you can use AssetCompress you'll need an ini file.  This file defines how the plugin should behave, what filters you want to use, and what asset packages your application uses.  The ini file should be put in `app/Config/asset_compress.ini`.  For now we'll start off simple and include the minimal amount needed to get started.
+
+    [General]
+    cacheConfig = false
+
+    [js]
+    cachePath = WEBROOT/cache_js/
+
+    [css]
+    cachePath = WEBROOT/cache_css/
+
+This skeleton defines paths where static files will be saved when the shell is used to generate assets.
 
 Creating your first build file
 ------------------------------
 
-After downloading the AssetCompress plugin and putting it in your applications `plugins` directory, you should create your ini file.  To start off with add the following to `app/Config/asset_compress.ini`
+With the general settings taken care of you can start defining the asset packages or build files your application uses.  Each file is added as a section to the ini file.  We'll start off by adding a build file for jQuery and all the plugins we have for it: 
 
-    [General]
-    debug = true
-    
-    [js]
-    paths[] = WEBROOT/js
-
-    [js_jquery-combined.js]
+    [jquery-combined.js]
     files[] = jquery.js
     files[] = jquery.ui-core.js
 
-If you were using jQuery and a few plugins, you could combine jQuery and the plugins you use into a single build file.  Once you've added all your plugins with `files[]` you can link the build file in your layout.  But first, you'll need to add the helper.  In your AppController add:
+The section name is used as the build file name.  These need to be unique across your application.  Each `files[]` line defines a file to include in the build file.  Files are concatenated together in the order they are defined. Once you've added all the files for a build you can link the build file in your layout.  But first, you'll need to add the helper.  In your AppController add:
 
     var $helpers = array('AssetCompress.AssetCompress');
 
@@ -45,3 +50,18 @@ Or add the AssetCompress helper to your existing helpers array.  Next link the b
     <?php echo $this->AssetCompress->script('jquery-combined'); ?>
 
 After refreshing the page, you should get jQuery, and all your plugins as a single request.
+
+Using filters
+-------------
+
+TODO: not done.
+
+In depth usage
+--------------
+
+* [[Configuration]] Configuring Asset Compress. Defining build files and plugin behaviour.
+* [[Filters]] Filtering the concatenated output.
+* [[Shell]] The asset compress shell, used for generating and clearing build files.
+* [[Helper Usage]] Using the AssetCompress helper in your application.
+* [[Troubleshooting]] WTF, and how you might be able to fix it.
+
