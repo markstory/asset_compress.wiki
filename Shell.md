@@ -1,4 +1,4 @@
-Asset Compress includes a Shell that can be used to create and clear build files. You can realize considerable performance boosts by using the shell to generate compiled assets before you deploy.  Static assets that are minified and concatenated reduce page size and improve actual and percieved page performance.
+Asset Compress includes a Shell that can be used to create and clear build files. You can realize considerable performance boosts by using the shell to generate compiled assets before you deploy.  Static assets that are minified and concatenated reduce page size and improve actual and perceived page performance.
 
 Building files
 ==============
