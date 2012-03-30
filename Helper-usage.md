@@ -58,7 +58,7 @@ Once you've defined some build files in your views, you will probably want to in
 	echo $this->AssetCompress->includeCss();
 
 You can also include all of the runtime defined assets - both javascript and css - using
-`$this->AssetCompress->includeAssets()`. The result of these methods is one file for each build file declared using `addCss()` and `addScript()`.  Files defined in the [[Configuration]] file **will not** be included using `includeJs`, `includeCss`, or `includeAssets`.will create a css file with hash of the included css files, and a javascript file named after the hash of the include javascript files.  These files willl contain the concatenation and processed versions of the files linked.
+`$this->AssetCompress->includeAssets()`. The result of these methods is one file for each build file declared using `addCss()` and `addScript()`.  Files defined in the [[Configuration]] file **will not** be included using `includeJs`, `includeCss`, or `includeAssets`.will create a css file with hash of the included css files, and a javascript file named after the hash of the include javascript files.  These files will contain the concatenation and processed versions of the files linked.
 
 Here's a slightly more detailed example involving CakePHP **layout (.ctp)** files, while conforming to the **Yahoo Best Practices (YSlow)** guidelines which promote the loading of external scripts AFTER the page content has been loaded::
 
