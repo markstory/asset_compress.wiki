@@ -74,7 +74,7 @@ Extension settings allow you to define the basic behavior for file extensions As
 * `cachePath` The path assets should be 'cached' or saved to once built.  This value needs to be set if you want to generate static build files with the plugin.  A trailing slash is required
 * `filters[]` Define any number of [[filters]] to be applied to the _all_ the built assets with this extension.  The filters will be applied in the order they are defined.
 
-Timestampping
+Timestamping
 -------------
 
 If you set `timestamp = true` for an extension, AssetCompress will generate files with timestamps.  In addition it will create the file `TMP/asset_compress_build_time`.  This file contains an array of build files and their timestamps.  It should be deployed with your application, as it contains information used by the plugin to locate and correctly link to build files.  If `General.cacheConfig` is true, the build times will be stored in the `asset_compress` cache config.  This can be used to reduce file IO by putting timestamps in a faster cache engine.
@@ -86,7 +86,7 @@ Build file sections contain the build file name.  For example, in the sample fil
 
 * `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
 * `files[]` The files that compose this build file.  Files will be concatenated in the order they are defined in this setting.  Files are located on the extensions `paths[]`.  If a file is not found an exception is raised.  There are a few prefixes that can be used to use files outside the configured paths.  See below for special file types.
-* `filters[]` Additional [[filters]] that are applied to this build.  Additional filters will be merged in with the extension wide filters, and be applied aftewards.
+* `filters[]` Additional [[filters]] that are applied to this build.  Additional filters will be merged in with the extension wide filters, and be applied afterwards.
 * `theme` Set to true if the given build contains any theme files. This will tell AssetCompress to generate build files for each theme when running the console app.  And to use the current theme in development mode.
 
 Special file types
