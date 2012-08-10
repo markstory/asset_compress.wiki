@@ -54,7 +54,13 @@ After refreshing the page, you should get jQuery, and all your plugins as a sing
 Using filters
 -------------
 
-TODO: not done.
+[[Filters]] let you modify the concatenated output or pre-process files before they are concatenated together.  There are several built-in filters covering a range of uses.  To setup the JsMinFilter you should first download jsmin, and save it to `App/Vendor/jsmin/jsmin.php`.  Then add the following to your `asset_compress.ini` file:
+
+  [js]
+  ...
+  filters[] = JsMinFilter
+
+Since JsMin is an output filter, it won't be applied during development, but will be applied when you generate static assets with the [[Shell]].  When applied the JsMinFilter runs output through JsMin creating minified files.
 
 In depth usage
 --------------
