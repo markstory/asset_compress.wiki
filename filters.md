@@ -36,7 +36,7 @@ There are a number of built-in filter that cover both pre and post processing. F
 Creating your own filters
 =========================
 
-Creating your own filters is pretty easy and just needs you to create a filter class that implements the `AssetFilterInterface`.  This interface requires 3 methods, `settings($settings)`, `input($file, $contents)` and `output($file, $contents)`.  You can also extend `AssetFilter` which includes empty methods for the interface.  You put the files for filters in ``app/libs/asset_compress/filter/name.php``.
+Creating your own filters is pretty easy and just needs you to create a filter class that implements the `AssetFilterInterface`.  This interface requires 3 methods, `settings($settings)`, `input($file, $contents)` and `output($file, $contents)`.  You can also extend `AssetFilter` which includes empty methods for the interface.  You put the files for filters in ``app/Lib/AssetCompress/filter/name.php``.
 
 	<?php
 
