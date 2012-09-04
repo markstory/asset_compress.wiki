@@ -31,7 +31,7 @@ Filter API
 There are a number of built-in filter that cover both pre and post processing. Filters generally implement one or both of the following methods:
 
 * `input($filename, $contents)` Used to pre-process files before they are concatenated.  This is a good place to integrate processors like CoffeeScript, Sass, or LessCSS. input() is called once for each file that is part of build target. It should return the altered file contents.
-* `output($filename, $contents)` Used to post-process a concatenated file.  This is a good place to apply minifiers such as YUICompressor, or Google Closure Compiler.  This method is called once for the build file being generated. It should return the altered file contents. This method is not called if debug > 0.
+* `output($filename, $contents)` Used to post-process a concatenated file.  This is a good place to apply minifiers such as YUICompressor, or Google Closure Compiler.  This method is called once for the build file being generated. It should return the altered file contents.
 
 Creating your own filters
 =========================
