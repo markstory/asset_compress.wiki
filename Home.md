@@ -7,7 +7,7 @@ Installation
 Download the plugin and place on one of your plugin paths.  If you are using CakePHP 1.3, make sure to use the `1.3` branch.  Before using the plugin with CakePHP 2.0, you'll need to load the plugin:
 
     // in app/Config/bootstrap.php
-    CakePlugin::load('AssetCompress');
+    CakePlugin::load('AssetCompress', array('bootstrap' => true));
 
 Depending on whether or not you use caching, you may need to create some additional directories in your webroot.
 
