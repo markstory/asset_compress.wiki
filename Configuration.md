@@ -9,7 +9,6 @@ A sample ini file would look like:
 
 	; Provide general configuration information
 	[General]
-	writeCache = true
 	cacheConfig = true
 
 	; Define an extension type.
@@ -59,8 +58,6 @@ General
 
 The first section in the above file, is the `[General]` section. It allows you to define plugin wide behavior, such as the debug mode, and baseUrl that assets should be linked to. Possible keys:
 
-* `debug` Setting this value to true, will disable any output filters in use, which generally results in un-minified assets.  This generally makes debugging easier.
-* `writeCache` Setting this to true will cause the AssetsController to write cache files as unbuilt assets are requested.  This has no effect on the [[Shell]].
 * `cacheConfig` Setting this to true, will cause the parsed & populated configuration object to be cached into CakePHP's Cache class.  It will be stored in the 'asset_compress' Cache configuration.  This lets you store the serialized configuration object in fast storage like Memcache or APC.
 
 Extension sections, js and css
