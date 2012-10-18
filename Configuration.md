@@ -97,9 +97,11 @@ As of 0.5 CakePHP themes work with AssetCompress.  You can define build files th
     [app.css]
     theme = true
     files[] = reset.css
-    files[] = theme:design.css
+    files[] = theme:css/design.css
 
 Files prefixed with `theme:` or `t:` will be found inside the active theme.  In the development controller, the current request's theme will be used.  In the shell, a build file for each installed theme will be generated if possible.  Build files for themes will be prefixed with the theme name to ensure unique files after generation.  If you had a `red` theme, the above build would create `red-app.css` when generated. 
+
+**Note** Theme asset paths are relative to the webroot directory of the theme.
 
 Plugin Assets
 -------------
