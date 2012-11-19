@@ -25,7 +25,7 @@ If you'd like to do both at once, you can use:
 
 All generated files will be put into the configured cache directories. By default the build shell will skip re-building files that don't appear to have any changes.  The shell compares the mtime of the build file, and the component files.  If all of the components, have an older time than the build file, the build file will not be regenerated.  You can suppress this behavior using the `force` option.
 
-	cake asset_compress.asset_compress build -force
+	cake asset_compress.asset_compress build --force
 
 
 Clearing build files
