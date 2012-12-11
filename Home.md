@@ -9,7 +9,7 @@ Download the plugin and place on one of your plugin paths.  If you are using Cak
     // in app/Config/bootstrap.php
     CakePlugin::load('AssetCompress', array('bootstrap' => true));
 
-You should make sure you load the plugin *after* configuring your other Dispatcher filters. Depending on whether or not you use caching, you may need to create some additional directories in your webroot.
+You should make sure you load the plugin **after** configuring your other Dispatcher filters. Depending on whether or not you use caching, you may need to create some additional directories in your webroot.
 
 Getting started
 ===============
