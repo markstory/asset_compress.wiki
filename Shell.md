@@ -13,19 +13,19 @@ Using the shell to build files is ideal when you want to integrate with a build 
 
 If you only want to generate files defined in the [[Configuration]] file, you can use:
 
-	cake asset_compress.asset_compress build_ini
+	cake AssetCompress.AssetCompress build_ini
 
 If you only want to generate files defined dynamically with the helper, you can use:
 
-	cake asset_compress.asset_compress build_dynamic
+	cake AssetCompress.AssetCompress build_dynamic
 
 If you'd like to do both at once, you can use:  
 
-	cake asset_compress.asset_compress build
+	cake AssetCompress.AssetCompress build
 
 All generated files will be put into the configured cache directories. By default the build shell will skip re-building files that don't appear to have any changes.  The shell compares the mtime of the build file, and the component files.  If all of the components, have an older time than the build file, the build file will not be regenerated.  You can suppress this behavior using the `force` option.
 
-	cake asset_compress.asset_compress build --force
+	cake AssetCompress.AssetCompress build --force
 
 
 Clearing build files
@@ -33,4 +33,4 @@ Clearing build files
 
 You may want to clear the generated files.  Only files defined in the [[Configuration]] file will be cleared.  Use the following:
 
-	cake asset_compress.asset_compress clear
+	cake AssetCompress.AssetCompress clear
