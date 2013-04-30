@@ -16,6 +16,7 @@ Javascript
 * `Sprockets` Provides a pre processing step that inlines dependencies using special comments.  Comments of `//= require <file>` or `//= require "file"` are replaced with the contents of the required file.  Includes done with `""` imply that the file is in the same directory as the current file, whereas files included with `<>` imply that AssetCompress should search all the defined javascript paths for the file.
 * `Uglifyjs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will not be applied when debug > 0
 * `CoffeeScript` Integrates with `coffee-script` allowing you to easily write code in coffeescript.  Requires both nodejs and coffee-script to be installed on your system.
+* `ClosureJs` A [Google Closure Compiler](https://developers.google.com/closure/compiler/) adapter for compressing Javascript. This filter assumes you have Java installed on your system and that it's accessible via the PATH. You must also save the `compiler.jar` file in the `vendors/closure` directory.
  
 CSS
 ---
