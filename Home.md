@@ -58,9 +58,9 @@ Using filters
 
     [js]
     ...
-    filters[] = JsMinFilter
+    filters[] = UglifyFilter
 
-Since JsMin is an output filter, it won't be applied during development, but will be applied when you generate static assets with the [[Shell]].  When applied, the JsMinFilter runs output through JsMin creating minified files.
+Since JsMin is an output filter, it won't be applied during development, but will be applied when you generate static assets with the [[Shell]].  When applied, the UglifyFilter runs output through `uglify-js` creating minified files.
 
 In depth usage
 --------------
