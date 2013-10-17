@@ -26,6 +26,7 @@ CSS
 * `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/CssMin.php` by default.  You can configure this using the `path` option.  Like all output filters, CSSMin will only be applied when debug < 2.
 * `YuiCss` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiCSS will only be applied when debug < 2.
 * `LessCss` connects with [LessCSS](http://lesscss.org/), allowing you to write css with LESS.  Requires nodejs and less to be installed on your system.
+* `LessPHP` connects with [LessPHP](http://leafo.net/lessphp), allowing you to write css with LESS without having to install nodejs. LessPHP should be installed as a submodule `git submodule add https://github.com/leafo/lessphp.git app/Vendor/lessphp`.
 * `ScssFilter` connects with [Sass](http://sass-lang.com/), allowing you to use sass, and scss in your CSS files.  Requires Ruby and the sass gem to be installed.
 
 Filter API
@@ -119,6 +120,14 @@ Options:
 * `ext` The name of the extensions that should be treated as less files.  Defaults to `.less`
 * `node` The path to your nodejs executable. Defaults to `/usr/local/bin/node`
 * `node_path` The path where you installed LessCSS with npm. Defaults to `/usr/local/lib/node_modules`
+
+LessPHP
+-------
+
+Options:
+
+* `ext` The name of the extensions that should be treated as less files.  Defaults to `.less`
+* `path` The path where you installed LessPHP. Defaults to `lessphp/lessc.inc.php`
 
 CoffeeScript
 ------------
