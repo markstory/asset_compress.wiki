@@ -1,8 +1,11 @@
 The AssetCompressHelper allows you to easily link to and define build files in your views. First start off by linking the helper in your Controller:
 
-	public $helpers = array(
-		'AssetCompress.AssetCompress'
-	);
+```php
+<?php
+public $helpers = array(
+	'AssetCompress.AssetCompress'
+);
+```
 
 After adding the helper to your `$helpers` array, you can use the helper in two ways.  First, you can link to build files defined in your [[Configuration]] file.  Second, you can use the helper to define dynamic build files, that can then be linked into your HTML.
 
@@ -12,6 +15,7 @@ Linking to assets
 Once you've defined build files, either through the [[Configuration]] file, or as dynamic build files, you can output the HTML tags that link the assets to your page.  `$this->AssetCompress->css()` and `$this->AssetCompress->script()` let you create those tags.
 
 ```php
+<?php
 echo $this->AssetCompress->css('site.css', $options);
 echo $this->AssetCompress->script('libs.js', $options);
 ```
@@ -21,6 +25,7 @@ Both of these methods work in a similar way.  If asset caching is disabled, a co
 If you need to generate Asset tags with URL's with the host name you can use the full option: 
 
 ```php
+<?php
 echo $this->AssetCompress->css('site.css', array('full' => true));
 echo $this->AssetCompress->script('libs.js', array('full' => true));
 ```
