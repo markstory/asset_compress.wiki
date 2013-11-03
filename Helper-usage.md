@@ -11,10 +11,20 @@ Linking to assets
 
 Once you've defined build files, either through the [[Configuration]] file, or as dynamic build files, you can output the HTML tags that link the assets to your page.  `$this->AssetCompress->css()` and `$this->AssetCompress->script()` let you create those tags.
 
-	echo $this->AssetCompress->css('site.css', $options);
-	echo $this->AssetCompress->script('libs.js', $options);
+```php
+echo $this->AssetCompress->css('site.css', $options);
+echo $this->AssetCompress->script('libs.js', $options);
+```
 
 Both of these methods work in a similar way.  If asset caching is disabled, a compressed asset is generated on the fly using the built-in controller.  If asset caching is enabled, and the helper is able to locate the generated build file, it will link to that file instead.  This process is transparent, and depends on the [[Configuration]] values set. `$options` allows you to set any attributes on the generated tag, and includes the special key `raw`.
+
+If you need to generate Asset tags with URL's with the host name you can use the full option: 
+
+```php
+echo $this->AssetCompress->css('site.css', array('full' => true));
+echo $this->AssetCompress->script('libs.js', array('full' => true));
+```
+
 
 Including all the components for a build file
 ---------------------------------------------
