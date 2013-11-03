@@ -36,7 +36,10 @@ Including all the components for a build file
 
 Sometimes when you are having trouble debugging an issue, its helpful to include all the component files for a build file.  You can use the `raw` option to force the helper to generate tags pointing to all the parts of build file instead of the build file:
 
-	echo $this->AssetCompress->css('site.css', array('raw' => true));
+```php
+<?php
+echo $this->AssetCompress->css('site.css', array('raw' => true));
+```
 
 If site.css had been defined as using the following files:
 
@@ -53,11 +56,17 @@ Working with dynamic build files
 
 When quickly building out features, or testing whether or not a new build file will help performance, its often useful to define build files on the fly in your views.  You can do this using the 'addCss()', and 'addScript()' methods:
 
-	$this->AssetCompress->addScript(array('jquery.js', 'jquery-ui.js'), 'jquery-combined.js');
+```php
+<?php
+$this->AssetCompress->addScript(array('jquery.js', 'jquery-ui.js'), 'jquery-combined.js');
+```
 
 This will create a new build file called `jquery-combined.js` and the result will be the two files combined.  You can choose to omit the build file name as well, and an md5 of the component filenames will be used.
 
-	$this->AssetCompress->addScript(array('jquery.js', 'jquery-ui.js'));
+```php
+<?php
+$this->AssetCompress->addScript(array('jquery.js', 'jquery-ui.js'));
+```
 
 
 By default AssetCompress merges everything into a single build file called `:hash-default`.  This is a magic build file whose name will be the md5() of all the filenames included in it.  You can also create your own magic build files by prefixing the build target with `:hash-`.
@@ -69,39 +78,44 @@ Including dynamically defined build files
 
 Once you've defined some build files in your views, you will probably want to include them in either the head or bottom of the body in your layout.  Since you may or may not know the names of the build files - due to md5 names.  There are generic methods to include all dynamically defined build files:
 
-	echo $this->AssetCompress->includeJs();
-	echo $this->AssetCompress->includeCss();
+```php
+<?php
+echo $this->AssetCompress->includeJs();
+echo $this->AssetCompress->includeCss();
+```
 
 You can also include all of the runtime defined assets - both javascript and css - using
 `$this->AssetCompress->includeAssets()`. The result of these methods is one file for each build file declared using `addCss()` and `addScript()`.  Files defined in the [[Configuration]] file **will not** be included using `includeJs`, `includeCss`, or `includeAssets`.will create a css file with hash of the included css files, and a javascript file named after the hash of the include javascript files.  These files will contain the concatenation and processed versions of the files linked.
 
 Here's a slightly more detailed example involving CakePHP **layout (.ctp)** files, while conforming to the **Yahoo Best Practices (YSlow)** guidelines which promote the loading of external scripts AFTER the page content has been loaded::
 
-	<?php
-	// Combine & Minify CSS
-	$this->AssetCompress->addCss('style');
-	$this->AssetCompress->addCss('jquery-ui');
+```php
+<?php
+// Combine & Minify CSS
+$this->AssetCompress->addCss('style');
+$this->AssetCompress->addCss('jquery-ui');
 
-	// Combine & Minify JS
-	$this->AssetCompress->addScript('jquery/jquery.min');
-	$this->AssetCompress->addScript('jquery/plugins/jquery-ui.min');
-	echo $html->docType('xhtml-trans');
-	?> 
-	<html xmlns="http://www.w3.org/1999/xhtml">
-		<head>
-			<title><?php echo $title_for_layout ?></title>
-			<?php echo $this->AssetCompress->includeCss(); ?>
-			<?php echo $html->meta( 'icon', $html->url( '/favicon.ico' ) ); ?>
-		</head>
-		<body>
-		<?php 
-			echo $content_for_layout;
-			echo $this->AssetCompress->includeJs(); 
-			echo $scripts_for_layout;
-			echo $this->Js->writeBuffer(); // Any Buffered Scripts
-		?>
-		</body>
-	</html>
+// Combine & Minify JS
+$this->AssetCompress->addScript('jquery/jquery.min');
+$this->AssetCompress->addScript('jquery/plugins/jquery-ui.min');
+echo $html->docType('xhtml-trans');
+?> 
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<title><?php echo $title_for_layout ?></title>
+		<?php echo $this->AssetCompress->includeCss(); ?>
+		<?php echo $html->meta( 'icon', $html->url( '/favicon.ico' ) ); ?>
+	</head>
+	<body>
+	<?php 
+		echo $content_for_layout;
+		echo $this->AssetCompress->includeJs(); 
+		echo $scripts_for_layout;
+		echo $this->Js->writeBuffer(); // Any Buffered Scripts
+	?>
+	</body>
+</html>
+```
 
 **Note** Dynamic build files will only work through the controller while debug > 0.  Before deploying you should run the [[shell]] to generate static assets.
 
