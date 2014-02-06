@@ -26,7 +26,7 @@ A sample ini file would look like:
 	[filter_YuiJsFilter]
 	path = /path/to/yuicompressor
 
-	[filter_UglifyjsFilter]
+	[filter_Uglifyjs]
 	path = /path/to/uglify-js
 
 	; Each target should have a section defining the files
@@ -118,4 +118,4 @@ The `plugin` and `p` prefixes are equivalent, and should be followed by the plug
 Filter configuration sections
 -----------------------------
 
-Filters can have settings defined for them.  These settings are passed into the filters, `settings()` method.  There is no list of generally supported keys, as each filter has different requirements.  Filter sections are prefixed by `filter_` and then the name of the filter.  So `[filter_UglifyjsFilter]` defines the settings for the `Uglifyjs` filter.
+Filters can have settings defined for them.  These settings are passed into the filters, `settings()` method.  There is no list of generally supported keys, as each filter has different requirements.  Filter sections are prefixed by `filter_` and then the name of the filter.  So `[filter_Uglifyjs]` defines the settings for the `Uglifyjs` filter.
