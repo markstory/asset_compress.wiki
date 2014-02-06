@@ -146,3 +146,12 @@ Options:
 
 * `sass` The path to the sass executable.  Defaults to `/usr/bin/sass`.
 * `ext` The extension of files to run through sass.  Defaults to `.scss`.
+
+Uglifyjs
+--------
+
+Options:
+
+* `node` The path to your nodejs executable. Defaults to `/usr/local/bin/node`
+* `node_path` The path where you installed LessCSS with npm. Defaults to `/usr/local/lib/node_modules`
+* `uglify` The path where npm installed uglifyjs. Defaults to `/usr/local/bin/uglifyjs`
