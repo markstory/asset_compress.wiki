@@ -119,3 +119,8 @@ Filter configuration sections
 -----------------------------
 
 Filters can have settings defined for them.  These settings are passed into the filters, `settings()` method.  There is no list of generally supported keys, as each filter has different requirements.  Filter sections are prefixed by `filter_` and then the name of the filter.  So `[filter_Uglifyjs]` defines the settings for the `Uglifyjs` filter.
+
+Installation specific configuration files
+=========================================
+
+As of 0.13 you applications, and plugins support `.local` files. Whenever an ini file is processed, AssetCompress will also load a `.local.ini` version of that file. The `.local` files are useful when you are dealing with multiple platforms that may have system tools like nodejs installed in different locations. Local configuration files can re-define any configuration section or property. Sections and properties defined in a local file will overwrite those defined in the base configuration file.
