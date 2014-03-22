@@ -114,6 +114,8 @@ As of 0.6, you can include assets from plugins.  Plugin assets can be included u
 
 The `plugin` and `p` prefixes are equivalent, and should be followed by the plugin name, and then the relative path from the plugin's `webroot` directory.  Using plugin assets requires that the plugin is loaded via `CakePlugin` in your bootstrap.php file.
 
+In addition to using plugin assets, each plugin in your application can provide an `asset_compress.ini` file in its `Config/` directory. When AssetCompress loads configuration all `asset_compress.ini` files in plugins will also be loaded and merged into the configuration data.
+
 
 Filter configuration sections
 -----------------------------
