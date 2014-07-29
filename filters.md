@@ -91,7 +91,7 @@ Options:
 
 * `path` - Path in the vendors directory that contains the `JsMin` class.  Defaults to `jsmin/jsmin.php`.
 
-CssMinfilter
+CssMinFilter
 ------------
 
 Options:
