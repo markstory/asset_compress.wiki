@@ -27,7 +27,7 @@ A sample ini file would look like:
 	path = /path/to/yuicompressor
 
 	[filter_Uglifyjs]
-	path = /path/to/uglify-js
+	uglify = /path/to/uglify-js
 
 	; Each target should have a section defining the files
 	; everything after js_ is considered the build file.
