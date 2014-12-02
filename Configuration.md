@@ -67,7 +67,7 @@ Extension settings allow you to define the basic behavior for file extensions As
 
 * `baseUrl` Defines a base url that all assets should be included from, useful when you want to include assets from a CDN or static file domain.  Should include the full domain name of the alternative server.  e.g. `http://cdn.example.com`.  No trailing slash is needed, it is also assumed that the complete static build files will be available on this alternate domain.
 * `timestamp` Should generated assets of the given extension have timestamps included in their filenames. This is useful when you want to bust browser caches when files change. See the section on timestamps for more information.
-* `paths[]` The paths that AssetCompress will find the component files for a build file.  You can have as many paths as necessary and they will be searched in the order defined.  The `APP` and `WEBROOT` constants will be replaced with the correct values.
+* `paths[]` The paths that AssetCompress will find the component files for a build file.  You can have as many paths as necessary and they will be searched in the order defined.  The `APP` and `WEBROOT` constants will be replaced with the correct values. (The 3.0 branch also replaces `ROOT`, needed to access files in the `vendor` directory.)
 * `cachePath` The path assets should be 'cached' or saved to once built.  This value needs to be set if you want to generate static build files with the plugin.  A trailing slash is required
 * `filters[]` Define any number of [[filters]] to be applied to the _all_ the built assets with this extension.  The filters will be applied in the order they are defined.
 
