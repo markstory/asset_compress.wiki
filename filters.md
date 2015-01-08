@@ -10,7 +10,7 @@ Built in filters
 
 Javascript
 ----------
-* `Uglifyjs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will only be applied when debug < 2.
+* `Uglifyjs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will only be applied when debug < 2.On windows, be sure to set the path to the js file inside node_modules/bin as you will have issues using the shell script or cmd file.
 * `ClosureJs` A [Google Closure Compiler](https://developers.google.com/closure/compiler/) adapter for compressing Javascript. This filter assumes you have Java installed on your system and that it's accessible 
 via the PATH. You must also save the `compiler.jar` file in the `vendors/closure` directory.
 * `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiJs will only be applied when debug < 2.
