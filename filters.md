@@ -89,14 +89,14 @@ JsMinFilter
 
 Options:
 
-* `path` - Path in the vendors directory that contains the `JsMin` class.  Defaults to `jsmin/jsmin.php`.
+* `path` - Path in the vendors directory that contains the `JsMin` class.  Defaults to `jsmin/jsmin.php`. In the 3.x compatible version the path option is not required as JsMin is loaded via composer.
 
 CssMinFilter
 ------------
 
 Options:
 
-* `path` - Path in the vendors directory that contains the `CssMin` class.  Defaults to `cssmin/CssMin.php`.
+* `path` - Path in the vendors directory that contains the `CssMin` class.  Defaults to `cssmin/CssMin.php`. In the 3.x compatible version the path option is not required as CssMin is loaded via composer.
 
 YuiCss
 ------
