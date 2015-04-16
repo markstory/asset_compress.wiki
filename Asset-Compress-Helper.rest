@@ -47,6 +47,6 @@ The above would create two build files when caching is enabled, allowing you to 
 Auto include view and controller Javascript files
 -------------------------------------------------
 
-:warning: This feature is deprecated and will be removed in 3.0
+.. warning:: This feature is deprecated and will be removed in 3.0
 
 The AssetCompressHelper can also automatically include view and controller specific javascript files.  You can disable this behaviour by setting ``$assetCompress->autoInclude = false;`` from your views.  When enabled it will attempt to include a underscored version of the controller and action name from ``WEBROOT/js/views/`` with the build target of ``$controller_$action.js``.  You will also need to have ``WEBROOT/js`` in your ini file's ``searchPaths`` for this feature to work.  View file specific Javascript should be place in a directory that is named after the underscored inflection of the controller name.  If your controller is called ``NinjaTurtlesController`` you files should be in ``ninja_turtles/``.
