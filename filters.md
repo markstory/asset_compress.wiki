@@ -18,7 +18,7 @@ via the PATH. You must also save the `compiler.jar` file in the `vendors/closure
 * `Sprockets` Provides a pre processing step that inlines dependencies using special comments.  Comments of `//= require <file>` or `//= require "file"` are replaced with the contents of the required file.  Includes done with `""` imply that the file is in the same directory as the current file, whereas files included with `<>` imply that AssetCompress should search all the defined javascript paths for the file.
 * `CoffeeScript` Integrates with `coffee-script` allowing you to easily write code in coffeescript.  Requires both nodejs and coffee-script to be installed on your system.
 
-* `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path. Like all output filters, JsMin will only be applied when debug < 2. **JsMinFilter is deprecated and should not be used, as JSMin is unmaintained. Use UglifyJs instead.**
+* `JShrink` connects with [JShrink](https://github.com/tedious/JShrink). You should put JShrink in `vendors/jshrink/Minifier.php` by default.  You can use the `path` config option to choose an alternate path. Like all output filters, JShrink will only be applied when debug < 2.
  
 CSS
 ---
