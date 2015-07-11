@@ -84,12 +84,12 @@ ImportInline
 
 ImportInline inlines CSS import statements.  Statements like `@import('reset.css');` will be replaced by the contents of the named file.  Paths are relative to the current file.
 
-JsMinFilter
+JShrinkFilter
 -----------
 
 Options:
 
-* `path` - Path in the vendors directory that contains the `JsMin` class.  Defaults to `jsmin/jsmin.php`. In the 3.x compatible version the path option is not required as JsMin is loaded via composer.
+* `path` - Path in the vendors directory that contains JShrink's `Minifier` class.  Defaults to `jshrink/Minifier.php`. In the 3.x compatible version the path option is not required as JsMin is loaded via composer.
 
 CssMinFilter
 ------------
