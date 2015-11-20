@@ -38,4 +38,4 @@ Would include the first ``my_library.js`` file found on any searchPath.
 Filters
 -------
 
-Filters can be configured in your [[ini file]] and are a set of classes implementing an interface that are applied to processed assets in the order they are declared.  Filters are great for compressing output with a tool like JSMin.  More information on [[filters]]
+Filters can be configured in your [[Configuration]] and are a set of classes implementing an interface that are applied to processed assets in the order they are declared.  Filters are great for compressing output with a tool like JSMin.  More information on [[filters]]
