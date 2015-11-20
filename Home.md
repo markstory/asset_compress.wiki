@@ -4,12 +4,14 @@ Asset Compress is a plugin for CakePHP that can help you reduce the number of HT
 Installation
 ============
 
-Download the plugin and place on one of your plugin paths. Make sure that folder name is AssetCompress. If you are using CakePHP 1.3, make sure to use the `1.3` branch.  Before using the plugin with CakePHP 2.0, you'll need to load the plugin:
+Install the plugin with composer:
 
-    // in app/Config/bootstrap.php
-    CakePlugin::load('AssetCompress', array('bootstrap' => true));
+   $ composer require markstory/asset_compress
 
-You should make sure you load the plugin **after** configuring your other Dispatcher filters. Depending on whether or not you use caching, you may need to create some additional directories in your webroot.
+Next, enable the plugin in your bootstrap config file:
+
+   <?php
+   Plugin::load('AssetCompress', ['bootstrap' => true]);
 
 Getting started
 ===============
@@ -19,7 +21,7 @@ AssetCompress borrows ideas from other asset packagers like Jammit, and webasset
 Defining an ini file
 --------------------
 
-Before you can use AssetCompress you'll need an ini file.  This file defines how the plugin should behave, what filters you want to use, and what asset packages your application uses.  The ini file should be put in `app/Config/asset_compress.ini`.  For now we'll start off simple and include the minimal amount needed to get started.
+Before you can use AssetCompress you'll need an ini file.  This file defines how the plugin should behave, what filters you want to use, and what asset packages your application uses.  The ini file should be put in `config/asset_compress.ini`.  For now we'll start off simple and include the minimal amount needed to get started.
 
     [General]
     cacheConfig = false
@@ -43,24 +45,28 @@ With the general settings taken care of you can start defining the asset package
 
 The section name is used as the build file name.  These need to be unique across your application.  Each `files[]` line defines a file to include in the build file.  Files are concatenated together in the order they are defined. Once you've added all the files for a build you can link the build file in your layout.  But first, you'll need to add the helper.  In your AppController add:
 
-    var $helpers = array('AssetCompress.AssetCompress');
+    public $helpers = ['AssetCompress.AssetCompress'];
 
 Or add the AssetCompress helper to your existing helpers array.  Next, link the build file in your layout:
 
-    <?php echo $this->AssetCompress->script('jquery-combined'); ?>
+    <?= $this->AssetCompress->script('jquery-combined'); ?>
 
 After refreshing the page, you should get jQuery, and all your plugins as a single request.
 
 Using filters
 -------------
 
-[[Filters]] let you modify the concatenated output or pre-process files before they are concatenated together.  There are several built-in filters covering a range of uses.  To set up the JsMinFilter, you should first download jsmin, and save it to `App/Vendor/jsmin/jsmin.php`.  Then add the following to your `asset_compress.ini` file:
+[[Filters]] let you modify the concatenated output or pre-process files before they are concatenated together.  There are several built-in filters covering a range of uses.  To set up the JsMinFilter, you should first install jsmin with composer:
+
+   $ composer require linkorb/jsmin-php
+
+Then add the following to your `asset_compress.ini` file:
 
     [js]
     ...
-    filters[] = UglifyFilter
+    filters[] = JsMinFilter
 
-Since JsMin is an output filter, it won't be applied during development, but will be applied when you generate static assets with the [[Shell]].  When applied, the UglifyFilter runs output through `uglify-js` creating minified files.
+Since JsMin is an output filter, it won't be applied during development, but will be applied when you generate static assets with the [[Shell]].  When applied, the JsMinFilter creates minified files.
 
 In depth usage
 --------------
