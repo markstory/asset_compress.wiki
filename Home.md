@@ -6,12 +6,16 @@ Installation
 
 Install the plugin with composer:
 
-   $ composer require markstory/asset_compress
+```
+$ composer require markstory/asset_compress
+```
 
 Next, enable the plugin in your bootstrap config file:
 
-   <?php
-   Plugin::load('AssetCompress', ['bootstrap' => true]);
+```php
+<?php
+Plugin::load('AssetCompress', ['bootstrap' => true]);
+```
 
 Getting started
 ===============
@@ -45,11 +49,15 @@ With the general settings taken care of you can start defining the asset package
 
 The section name is used as the build file name.  These need to be unique across your application.  Each `files[]` line defines a file to include in the build file.  Files are concatenated together in the order they are defined. Once you've added all the files for a build you can link the build file in your layout.  But first, you'll need to add the helper.  In your AppController add:
 
-    public $helpers = ['AssetCompress.AssetCompress'];
+```php
+public $helpers = ['AssetCompress.AssetCompress'];
+```
 
 Or add the AssetCompress helper to your existing helpers array.  Next, link the build file in your layout:
 
-    <?= $this->AssetCompress->script('jquery-combined'); ?>
+```php
+<?= $this->AssetCompress->script('jquery-combined'); ?>
+```
 
 After refreshing the page, you should get jQuery, and all your plugins as a single request.
 
@@ -58,7 +66,9 @@ Using filters
 
 [[Filters]] let you modify the concatenated output or pre-process files before they are concatenated together.  There are several built-in filters covering a range of uses.  To set up the JsMinFilter, you should first install jsmin with composer:
 
-   $ composer require linkorb/jsmin-php
+```
+$ composer require linkorb/jsmin-php
+```
 
 Then add the following to your `asset_compress.ini` file:
 
