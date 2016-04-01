@@ -108,6 +108,13 @@ Special file types
 
 Theme assets
 ------------
+Before you can use themes make sure you enable the themes that have you want themed assets built for.
+
+   [General]
+   themes[] = red
+   themes[] = modern
+
+The above will whitelist the the 'red' and 'modern' themes to have themed assets built for them when the CLI tool is used.
 
 You can define build files that use assets in themes.  When the shell is run, a build file will be generated for each theme installed.  This assumes that each theme has the same set of assets that need to be compressed.  The theme name will be prepended to the generated asset name.  A build definition would look like:
 
@@ -119,6 +126,8 @@ You can define build files that use assets in themes.  When the shell is run, a 
 Files prefixed with `theme:` or `t:` will be found inside the active theme.  In the development controller, the current request's theme will be used.  In the shell, a build file for each installed theme will be generated if possible.  Build files for themes will be prefixed with the theme name to ensure unique files after generation.  If you had a `red` theme, the above build would create `red-app.css` when generated. 
 
 **Note** Theme asset paths are relative to the webroot directory of the theme.
+
+
 
 Plugin Assets
 -------------
