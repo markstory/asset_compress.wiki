@@ -110,9 +110,11 @@ Theme assets
 ------------
 Before you can use themes make sure you enable the themes that have you want themed assets built for.
 
-   [General]
-   themes[] = red
-   themes[] = modern
+```ini
+[General]
+themes[] = red
+themes[] = modern
+```
 
 The above will whitelist the the 'red' and 'modern' themes to have themed assets built for them when the CLI tool is used.
 
