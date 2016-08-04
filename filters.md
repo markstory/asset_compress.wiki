@@ -34,6 +34,8 @@ via the PATH. You must also save the `compiler.jar` file in the `vendors/closure
 
 * `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path. Like all output filters, JsMin will only be applied when debug is off. **JsMinFilter is deprecated and should not be used, as JSMin is unmaintained. Use UglifyJs instead.**
 
+* `JShrinkFilter` connects with [JShrink](https://github.com/tedious/JShrink). You need to put Minifier.php into `jshrink/Minifier.php`, this is done by default by `composer require tedivm/jshrink "@stable"`.  You can use the `path` config option to choose an alternate path. It'll be applied when debug is off.
+
 ### CSS
 
 * `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/CssMin.php` by default.  You can configure this using the `path` option.  Like all output filters, CSSMin will only be applied when debug < 2.
