@@ -105,6 +105,8 @@ No options.
 Options:
 
 * `path` - Either the absolute path to YUICompressor, or the relative path to YUICompressor.
+
+
 ### YuiJs
 
 Options:
