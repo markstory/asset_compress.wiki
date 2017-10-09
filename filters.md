@@ -1,5 +1,5 @@
 
-Mini-asset comes with several built-in filters. Filters are used to transform assets before and/or after they are concatenated together.  Filters allow you to connect pre-processors like CoffeeScript, or LessCSS, as well as add minifiers like YUICompressor, or UglifyJs into your application.  Filters are configured in the [[Configuration]] file.
+Asset Compress comes with several built-in filters. Filters are used to transform assets before and/or after they are concatenated together.  Filters allow you to connect pre-processors like CoffeeScript, or LessCSS, as well as add minifiers like YUICompressor, or UglifyJs into your application.  Filters are configured in the [[Configuration]] file.
 
 #### A note about compression filters
 
