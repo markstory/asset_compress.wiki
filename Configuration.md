@@ -1,4 +1,4 @@
-Mini-Asset is configured with an ini file. You can also define configuration data programmatically, but that requires deeper application integration.
+Asset Compress is configured with an ini file. You can also define configuration data programmatically, but that requires deeper application integration.
 
 The ini file is broken into a number of sections that allow you to define general behavior for file extensions as well as define build files, and provide filter configuration.
 
