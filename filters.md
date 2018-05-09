@@ -151,3 +151,4 @@ Options:
 * `node` The path to your nodejs executable. Defaults to `/usr/local/bin/node`
 * `node_path` The path where you installed uglifyjs with npm. Defaults to `/usr/local/lib/node_modules`
 * `uglify` The path where npm installed uglifyjs. Defaults to `/usr/local/bin/uglifyjs`
+* `version` Set the uglify version. eg. 3.3
