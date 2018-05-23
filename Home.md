@@ -10,11 +10,12 @@ Install the plugin with composer:
 $ composer require markstory/asset_compress
 ```
 
-Next, enable the plugin in your bootstrap config file:
+Next, enable the plugin in your application's bootstrap:
 
 ```php
-<?php
-Plugin::load('AssetCompress', ['bootstrap' => true]);
+// in src/Application.php
+// in the bootstrap() method add
+$this->addPlugin('AssetCompress');
 ```
 
 Getting started
