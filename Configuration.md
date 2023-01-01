@@ -95,8 +95,10 @@ Callback files allow you to use a static class method, or a global function to g
 
 ```ini
 [accounts.js]
-files[] = AccountsAssets::getFiles()
+files[] = 'AccountsAssets::getFiles()'
 ```
+
+:warning: Remember to quote callback names. If you forget you'll get a `ini` parse error.
 
 ## Filter configuration sections
 
