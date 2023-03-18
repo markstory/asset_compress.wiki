@@ -3,22 +3,7 @@ Asset Compress comes with several built-in filters. Filters are used to transfor
 
 #### A note about compression filters
 
-Compression filters e.g. CssMinFilter, JsMinFilter etc. will only compress the output unless disabled. When integrating into your application, you can enable debug mode which will disable output filters. For example, if your application had an `IS_DEBUG` constant, you could extend the `Factory` and redefine the compiler method:
-
-```php
-namespace App;
-
-use MiniAsset\AssetCompiler;
-use MiniAsset\Factory as BaseFactory;
-
-class Factory extends BaseFactory
-{
-    public function compiler($debug = false)
-    {
-        return new AssetCompiler($this->filterRegistry(), IS_DEBUG);
-    }
-}
-```
+Compression filters e.g. CssMinFilter, JsMinFilter etc. will only compress the output when `debug` is off in your application. Update `config/app.php` or `config/app_local.php` and use `bin/cake asset_compress build` to test compression filters.
 
 ## Built in filters
 
