@@ -18,6 +18,15 @@ Next, enable the plugin in your application's bootstrap:
 $this->addPlugin('AssetCompress');
 ```
 
+### Version Compatibility
+
+| AssetCompress | CakePHP |
+| ------------- | ------- |
+| 5.x.          | 5.x.    |
+| 4.x.          | 4.x.    |
+| 3.x           | 3.x.    |
+
+
 Getting started
 ===============
 
