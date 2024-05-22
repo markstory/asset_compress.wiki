@@ -5,6 +5,20 @@ The AssetCompressHelper allows you to easily link to and define build files in y
 public $helpers = array(
 	'AssetCompress.AssetCompress'
 );
+
+// 5.x
+public function beforeRender(EventInterface $event)
+{
+    parent::beforeFilter($event);
+    $this->viewBuilder()->addHelper('AssetCompress.AssetCompress');
+}
+
+// or /View/AppView.php
+public function initialize(): void
+{
+    parent::initialize();
+    $this->loadHelper('AssetCompress.AssetCompress');
+}
 ```
 
 After adding the helper to your `$helpers` array, you can use the helper in two ways.  First, you can link to build files defined in your [[Configuration]] file.  Second, you can use the helper to define dynamic build files, that can then be linked into your HTML.
